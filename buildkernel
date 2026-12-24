@@ -15,7 +15,7 @@ export PRECOMMAND="eval"	#While in development
 #set -x
 #
 #Make sure Makefile has BKSCRIPTVER updated when this changes
-BKSCRIPTVER='1.06'
+BKSCRIPTVER='1.07'
 # ------------------------ Buildkernel ------------------------
 # 	This script will automatically open up the linux kernel source 
 # .tar.gz, patch it, configure it, build it, and install it for you.
@@ -85,41 +85,80 @@ for ONEFUNC in wrap ; do
 	fi
 done
 
+# Fixed/updated by Google AI.  Added curl as fallback.  See docs/bkgetfile-README.md for details.
+bkgetfile() { 
+    # Downloads a file and stores it in the current directory
+    # Params: protocol, server, user, password, directory, file
+    # Example:
+    # cd "$BKSOURCEDIR" || return 1
+    # bkgetfile ftp "$BKFTPSITE" anonymous "$USER@$HOSTNAME" "pub/linux/kernel/v${VERSION}.$PATCHLEVEL" "linux-$BKKERNELTOBUILD.tar.$BKGETEXT"
 
-bkgetfile () {
-#Downloads a file and stores it in the current directory
-#Params: protocol, server, user, password, directory, file
-#Example:
-#cd $BKSOURCEDIR
-#bkgetfile ftp "$BKFTPSITE" anonymous "$USER@$HOSTNAME" "pub/linux/kernel/v${VERSION}.$PATCHLEVEL" "linux-$BKKERNELTOBUILD.tar.$BKGETEXT"
-	RETVAL=""
-	if type -path wget >/dev/null 2>/dev/null ; then
-		#FIXME - get username@password in there
-		ASKFIRSTHELP="Download $6" $PRECOMMAND wget --timestamping -q $1://$2/$5/$6
-		RETVAL=$?	#Returns (>=?)1 on failure, 0 on success
-	elif [ "$1" = "ftp" && type -path ftp >/dev/null 2>/dev/null ]; then
-		ASKFIRSTHELP="Download $6" $PRECOMMAND ftp -n "<<-EOTEXT" "2>&1" | tee -a /tmp/BKlog.$$
-open $2
-user $3 $4
-passive
-cd $5
-binary
-hash
-prompt
-get $6
-close
-quit
-EOTEXT
-#ZZZZ
-#	elif [ "$1" = "http" && type -path lynx >/dev/null 2>/dev/null ]; then
-#		#FIXME -auth=ID:PASSWD for non-anonymous
-#		ASKFIRSTHELP="" $PRECOMMAND lynx -source .................... 
-	else
-		#FIXME - if lynx exists, use it for http download.
-		bkwarn http URL requested, but wget not available.
-		bkbeep
-		sleep 10
-	fi
+    local protocol="$1"
+    local server="$2"
+    local user="$3"
+    local password="$4"
+    local directory="${5#/}" # strip leading slash to avoid double slashes
+    directory="${directory%/}"  # strip trailing slash
+    local file="$6"
+
+    local url
+    if [[ -n "$directory" ]]; then
+        url="${protocol}://${server}/${directory}/${file}"
+    else
+        url="${protocol}://${server}/${file}"
+    fi
+
+    RETVAL=1
+
+    if command -v wget >/dev/null 2>&1; then
+        local wget_auth=()
+        if [[ -n "$user" ]]; then
+            wget_auth+=(--user="$user")
+            [[ -n "$password" ]] && wget_auth+=(--password="$password")
+        fi
+
+        ASKFIRSTHELP="Download $file" $PRECOMMAND wget --timestamping -q "${wget_auth[@]}" "$url"
+        RETVAL=$?
+
+    elif command -v curl >/dev/null 2>&1; then
+        local curl_opts=(-f -s -S -L -o "$file")
+        [[ -n "$user" ]] && curl_opts+=(-u "${user}:${password}")
+        # Match wget --timestamping behavior if the local file already exists
+        [[ -f "$file" ]] && curl_opts+=(-z "$file")
+
+        ASKFIRSTHELP="Download $file" $PRECOMMAND curl "${curl_opts[@]}" "$url"
+        RETVAL=$?
+
+    elif [[ "$protocol" == "ftp" ]] && command -v ftp >/dev/null 2>&1; then
+        ASKFIRSTHELP="Download $file" $PRECOMMAND ftp -n <<-EOTEXT 2>&1 | tee -a "/tmp/BKlog.$$"
+		open $server
+		user $user $password
+		passive
+		cd $directory
+		binary
+		hash
+		prompt
+		get $file
+		close
+		quit
+		EOTEXT
+        RETVAL=${PIPESTATUS[0]}
+
+    elif [[ "$protocol" == "http" || "$protocol" == "https" ]] && command -v lynx >/dev/null 2>&1; then
+        local lynx_auth=()
+        [[ -n "$user" ]] && lynx_auth+=(-auth="${user}:${password}")
+
+        ASKFIRSTHELP="Download $file" $PRECOMMAND lynx -source "${lynx_auth[@]}" "$url" > "$file"
+        RETVAL=$?
+
+    else
+        bkwarn "$protocol URL requested, but no suitable download tool (wget/curl/ftp/lynx) is available."
+        bkbeep
+        sleep 10
+        RETVAL=1
+    fi
+
+    return "$RETVAL"
 }
 
 newestftpfile () {
