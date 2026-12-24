@@ -1,0 +1,1381 @@
+Buildkernel.doc
+
+------------------------------------------------------------------------
+
+0	Table of contents
+1	Al Tourlakes' Completely Unauthorized Introduction to Buildkernel
+2	Introduction
+2.1	Features
+3	User changeable parameters
+4	Tech notes and Assumptions
+5	Files and directories affected by this package
+6	Credits
+7	Version summary
+8	Possible future enhancements
+8.1	Help wanted (how do I do these?)
+8.2	New features (adding something that couldn't have been done before)
+8.3	Details (clean up or changing the way existing features implemented)
+8.4	User configuration
+8.5	Finished (or at least generally implemented :-) ) features:
+9	GNU Copyleft
+10	Successes (and, in theory, failures :-()
+11	System requirements, including required binaries
+12	Troubleshooting
+13	FAQ's
+
+------------------------------------------------------------------------
+
+1 Al Tourlakes' Completely Unauthorized Introduction to Buildkernel
+
+I bought Red Hat 5.1 (Intel) in October '98, after 16 years of 
+experience with Windows and OS/2. 
+
+Linux was a whole new environment for me; indeed, more than once I 
+felt I would have to get off the train. But I felt this train was the 
+future, so I hung on.
+
+Early on, one of the things I could only fantasize about was kernel 
+updating and customization. I read some of the material on the 
+subject, and to me it was nuts--Linuxese at its worst. So I figured, 
+"Some day, maybe in a few years."
+
+Then I came across the Buildkernel program. Wow--if it could do what 
+its developer said it could do, maybe I could update and customize my 
+kernel without actually knowing what the h___ I was doing! And that's 
+exactly what happened.
+
+I downloaded the program, and did a cursory (read sloppy) reading of 
+the docs. One of the first things my eyes glazed over was a whole 
+laundry list of packages (files) that the docs said had to be on the 
+system in order for Buildkernel to work. To a newbie, it was 
+overwhelming, and just too much work. "Maybe in a few years . . . "
+
+But, it turned out that many, if not most, of the packages were 
+already on my system, either from the original install or from 
+packages which had to be installed for other programs. Which brings 
+me to the first of my recommendations: instead of fretting about all 
+the programs you think you'll need, just go ahead and run Buildkernel 
+and you'll be able to find out what you need from the program's error 
+messages. Many would think this a slipshod way of doing things, but 
+it worked great for this newbie. For me it was THE EASIER WAY.
+
+You have to dial up the Net so Buildkernel can access the newest 
+kernel and download the compressed file to your system. Incidentally, 
+it's not necessary to turn Netscape or any other browser on. 
+Buildkernel needs only a connection. Nor is it necessary to maintain 
+the connection throughout the build.
+
+I entered "buildkernel" (without the quotes) as root from an X 
+terminal, sat back about 6" and waited for my box to blow up. 
+Immediately the program sprang into action--origami came to mind.
+
+As it did its thing, it displayed all kinds of wondrous messages, 
+very few of which had any meaning for me. 
+
+At a couple of points, it required human intervention, which involved 
+use of the Linux text editor called Pico--the program's default 
+editor. Don't start Buildkernel if you don't know how to run Pico, at 
+least how to save and exit. Also, don't start unless you have 2-3 
+hours to devote to it.
+
+[Bill: If you have another preferred editor, type this command before 
+starting:
+export EDITOR=my_favourite_editor
+You can also add this line to ~/.bash_profile to avoid having to type 
+it each time.]
+
+About halfway into the party, you get the opportunity to compile 
+(include) a very wide range of capabilities into your new kernel--
+it's great!
+
+For each of the capabilities, there's a generous help dialog. One 
+nice thing about the help is that many of the dialogs say, in effect: 
+"if you don't know what you're doing, choose yes (or no)." In my case,
+for example, I knew I wanted generic SCSI support, parallel port 
+support, Net access support, and so on. Beyond that, I didn't have a 
+clue. You can't really go wrong with the defaults, but do have some 
+idea of what you need and/or want for your particular setup before you
+start Buildkernel.
+
+Oh--I have to remember to suggest to Bill Stearns, the developer of 
+the program, that he add speaker beeps at those points where human 
+intervention is required. That way I'll know when to come away from 
+working at my other box.
+
+[Bill: Certainly!  It now beeps by default when it needs your help.
+Thanks for the suggestion!]
+
+I had to run Buildkernel several times, and get Bill's help before THE
+EASIER WAY dawned on me. Nobody's asked me, but if someone were 
+foolish enough to ask, here's what I would recommend, based only on my
+own successful experience: 
+
+	(1) Know how to save and exit Pico
+	(2) Have a rough idea of the capabilities you want in 
+		your new kernel.
+	(3) Connect to the Net (No browser needed.)		
+	(4) Get an X terminal running, as root.
+	(5) Start Buildkernel.
+	(6) When the program is done, it will tell you that 
+		the new kernel is installed, and where it's 
+		installed. But aha! Be aware that it might be 
+		lying, and you might not have a new kernel at 
+		all! Look where it says the new kernel is;
+		if it's not there, Henry, you don't have it.
+		The build has failed. It failed at first for 
+		me, for a simple reason: my system lacked 
+		some necessary files.
+	(7) Do the following if your build fails; it worked
+		quite well for me. Call up the bklog file in a
+		text editor. Search for phrases	like "not found," 
+		or "no such." What you're looking for is every 
+		instance where a file, directory or command was 
+		needed by Buildkernel but was not found by 
+		Buildkernel. These are the missing files you need 
+		to install on your system for Buildkernel to shine; 
+		you don't have to labor through that laundry list of
+		required files. You only have to install the files 
+		you have to install. (What kind of writing was 
+		THAT!) Once you've installed these files, Buildkernel
+		should work beautifully.(It did for me, with Red 
+		Hat 5.1 on an old computer.)
+		
+		Specifically, here are the packages I had to install.
+		I went to my favorite rpm downloading joint and 
+		scooped 'em up in the latst rpm versions I could find.
+		
+			Gnu (gcc)
+			autofs
+			ipxutils (needed by ncpfs)
+			ncpfs
+			net-tools
+			ppp.rpm
+			procinfo
+			procps-X11
+			util-linux
+			kernel-headers (needed by glibc-devel)
+			glibc-devel
+			bin86
+			
+That was it--after I rpm'ed these into my system, Buildkernel did 
+everything it was supposed to do. The new kernel was where the program
+said it was. The fat lady sang. I had to manually edit lilo.conf a 
+little, but that wasn't Buildkernel's fault.
+
+Now, when the next kernel update is out, I'll just fire up Buildkernel 
+and look like I know what I'm doing. While I do something else.  
+
+Now read the rest of this doc, and don't fret if you don't understand 
+it. I didn't; I still don't; and I may not care. But I have a new 
+kernel, and I care a lot about that. Bill Stearns' Buildkernel has 
+made Linux a lot more promising for me. (How do these guys do it?)
+
+Al Tourlakes
+(tourlak@ibm.net)
+http://members.xoom.com/altourlakes/
+
+[Bill: Many thanks, Al. ]
+
+------------------------------------------------------------------------
+
+2 Introduction
+
+	
+	Simply put, this script will build a new linux kernel for you. 
+Its strength is that it understands the build process.  This means novices
+to the build process can build a new kernel without having to understand
+all the intricacies of the process.  Experienced users can use this to
+automate the process of building a number of kernels, allowing you to
+experiment with new patches and beta kernels with much less attention.
+
+2.1 Features
+
+	Most of the following features can be enabled or disabled by user
+choices.  These choices can be preset in the shell environment, stored in
+a configuration file, or specified on the command line.  If any options
+are unspecified, the script deduces intelligent defaults for them.  A
+number of them are checked for invalid values. 
+	The script will download and open up the source for a kernel and
+the pcmcia utilities.  It removes source code that is not useful for this
+machine.  The necessary symbolic links are created.  If the user places
+patches in a particular directory, these patches will be applied
+automatically (the build halts if rejects are found so that the user can
+fix the patch, remove it, or reorder the patches).
+	While building, it will initiate multiple simultaneous builds to
+make better use of the processors in the system.  The builds are "nice'd"
+to reduce impact on foreground tasks.
+	The script has a hands-off mode that, barring errors in the build
+process, will complete the build without pausing for user input.  If
+you've already chosen your kernel configuration options, this lets the
+build proceed without interruption. 
+	The compiled kernel is configured.  The resulting kernel, modules,
+pcmcia modules, and System.map are copied to the correct locations.
+	Throughout the process, the script works hard (goes overboard?) in
+checking that files and directories exist and that the build is
+progressing correctly.  It keeps a log of _everything_ that goes on, 
+including all output from programs that are run.  No more frustrations 
+that the error messages have already scrolled off the screen.
+
+------------------------------------------------------------------------
+
+3 User changeable parameters
+
+#FIXME Tell user what the files are and which to use.
+#FIXME Indicate which ones MUST be set and which ones have intelligent defaults.
+
+	If set to YES, the script will get the kernel source if it is not
+already on the drive.  If the user chooses NEWESTSTABLE, NEWESTBETA, or
+NEWESTPCMCIA, this is forced to YES later on. 
+	Only choices (default YES):
+BKAUTOGET=NO
+BKAUTOGET=YES
+
+	If you have a preferred build type, set it here.  Otherwise, leave
+it at the default.  I suggest zImage.  The script will automatically try
+building "b"+whatever_you_chose if the first build failed. Unless you
+_know_ the target machine has problems with bzImage, I'd leave this at
+bzImage. 
+	Examples (default bzImage):
+BKBUILDTYPE=zImage
+BKBUILDTYPE=zdisk
+
+	If you would like to have the kernel also copied to a floppy at
+the end, set the following to YES and uncomment (for this, you should have
+a floppy in the floppy drive during the entire run).  The floppy _should_
+_not_ be mounted (i.e., when you type "mount", /dev/fd0 should not show up
+in the listing). 
+	Only choices (default NO):
+BKCOPYTOFLOPPY=NO
+BKCOPYTOFLOPPY=YES
+
+	Uncomment and set to YES if debugging; generally no need to do so. 
+	Only choices (default NO):
+BKDEBUG=NO
+BKDEBUG=YES
+
+	If you want buildkernel to automatically download the kernel source
+tree and have a preference for a server, set it with this parameter.  If
+you're in a country other than the US, I would strongly suggest setting 
+this to a mirror site closer to you.  Better yet, set up a local kernel
+mirror and use that!
+	The server you use must publish the kernel .tar.gz's or .tar.bz2's
+via ftp under the /pub/linux/kernel/vX.Y/ directory - the standard 
+directory structure for a kernel mirror.
+	Possibilities (default ftp.bz2.us.kernel.org if bzip2 is on your 
+system, ftp.gz.us.kernel.org otherwise):
+BKFTPSITE=ftp.bz2.us.kernel.org
+BKFTPSITE=ftp.gz.mx.kernel.org
+BKFTPSITE=ftp.mydomain.net
+
+	If your ftp server only has one of the compresed forms of the kernel
+tree, set the extension to use in the download with this variable.  If 
+you're using one of the standard kernel mirrors, this will be 
+automatically detected from the mirror name.
+	Possibilities:
+BKGETEXT=bz2
+BKGETEXT=gz
+
+	If set to YES, the script will allow you to make changes to the
+kernel configuration and pcmcia-cs configuration during the build process. 
+If set to NO, the build will try to continue without any human
+interaction.  If set to NO and you do not already have a kernel
+configuration (or, if selected to be built, pcmcia-cs configuration), the
+build will halt. 
+	Only choices (default YES):
+BKINTERACTIVE=NO
+BKINTERACTIVE=YES
+
+	Which kernel would you like to build?  You can technically set
+this in one of the configuration files and force which kernel gets built.
+It is also set with the first command line parameter (which overrrides any
+configuration file entry).
+	Examples (default is NEWESTSTABLE):
+BKKERNELTOBUILD=2.1.66
+BKKERNELTOBUILD=2.0.32
+BKKERNELTOBUILD=NEWESTBETA
+BKKERNELTOBUILD=NEWESTSTABLE
+
+	I suggest one of the following three lines.  The first actually
+raises the priority of the build, speeding it up to some degree, but may
+make the system unusable for other tasks.  The second lets it run with no
+change in priority.  The third (recommended) lets the build proceed with
+very little effect on other tasks running in the system.  BTW, you can't
+use the first unless you are root. 
+	Examples (default 'nice -n 10'):
+BKLOAD='nice -n -4'
+BKLOAD=''
+BKLOAD='nice -n 10'
+
+	The build process keeps a log which includes the output from the
+individual programs and the checks made by the script.  You can set where
+the file is placed after the build is done with this parameter.
+	A copy of this file is placed in /usr/src/configs/bklog
+	Examples (default '/usr/src/linux/bklog'):
+BKLOGFILE='~/bklog'
+BKLOGFILE='/usr/src/linux/bklog'
+
+	If set to YES, the script will clean out build files before build. 
+If set to NO, the script will leave any existing build files.  Keep in
+mind that if you set BKOPENFRESH to yes, the build files will be erased
+anyways as part of removing the old source tree. 
+	This option does _not_ apply to the pcmcia-cs package.  "make
+clean" will be executed before that build no matter how you have
+BKMAKECLEANBEFORE set.
+	Only choices (default NO):
+BKMAKECLEANBEFORE=NO
+BKMAKECLEANBEFORE=YES
+
+	If set to YES, the script will clean out build files after build. 
+If set to NO, the script will leave build files in place afterwards. 
+	Only choices (Default NO):
+BKMAKECLEANAFTER=NO
+BKMAKECLEANAFTER=YES
+
+(Note: The BKINSTALLxx options are a work in progress - they may not work
+correctly or at all.  As of 12/27/99, The BKINSTALLxx options have no
+effect - the kernel installs to the current root filesystem, with the 
+BKCOPYTOFLOPPY option available.)
+	You may very well be transporting this kernel and modules to 
+another system.  Buildkernel offers you a few ways to carry the new kernel
+to a different machine.
+	If BKINSTALLTAR=yes, then buildkernel will create at .tar.gz file
+that you can transport to another machine.  Go to the root directory of
+that machine and use "tar -xzvf /path/to/newkernel-version.tar.gz".  The
+kernel itself will end up in /boot, and the modules in
+/lib/modules/version.  /etc/lilo.conf.version is a short section that can
+be added to /etc/lilo.conf.  The following will actually get things going
+for you:
+	cat /etc/lilo.conf.version >>/etc/lilo.conf
+	pico /etc/lilo.conf	#replace "pico" with your favourite editor
+				#and make any changes you'd like.  Move
+				#this new section to be the first once
+				#you're sure this kernel is the one you
+				#want to use by default.
+	lilo
+
+	If you'd prefer to install the new kernel via RPM, set
+BKINSTALLRPM=yes .  
+	If you _only_ want one of the above package types and don't want
+this kernel on this system at all, change BKINSTALLHERE from its default
+of yes to no.
+	The final choice for where this kernel goes, BKCOPYTOFLOPPY, is
+documented above.  Note that BKCOPYTOFLOPPY _only_ copies the kernel
+itself; it does not make a lilo boot floppy and does not copy the modules.
+	The choices are (BKINSTALLTAR and BKINSTALLRPM default to NO,
+BKINSTALLHERE defaults to YES):
+
+BKINSTALLTAR=YES
+BKINSTALLTAR=NO
+BKINSTALLRPM=YES
+BKINSTALLRPM=NO
+BKINSTALLHERE=YES
+BKINSTALLHERE=NO
+
+	The linux kernel has three interfaces to the kernel configuration. 
+The original choice, "config", is a one-by-one question and answer
+program.  It tends to be less popular now as one mistake means you have to
+stop and start over.  It can still be very useful if you have neither
+ncurses nor xwindows installed, or use a telnet program that doesn't
+handle curses well.  The second choice, "menuconfig", uses the ncurses
+library to give you a text mode display that lets you move back and forth
+through a hierarchical display.  This one's recommended if you have
+ncurses available. The final choice, "xconfig", is a great graphical
+version that runs under X windows with (tcl/tk?) libraries. 
+	Only choices (default is xconfig if DISPLAY set, menuconfig if
+ncurses installed, config otherwise): 
+
+BKMAKETYPE=config 
+BKMAKETYPE=menuconfig 
+BKMAKETYPE=xconfig
+
+	Number of concurrent builds to run.  I suggest 1 on an
+underpowered system or one that needs all the CPU and memory it can get
+for foreground tasks.  Otherwise I suggest setting it to the number of
+CPUs in your system + 1.  "1" works on any system, but may take a little
+longer to complete.  "CPU's+1" is the most efficient way to go.  Going
+beyond that may actually slow the build down because of possible additional
+swapping from too many tasks taking up memory. 
+	If you're not sure, choose "1" if you have less than 16M of
+memory, "2" if you have 16M or more.
+	Examples (legal values are from 1 to 17, default is the number of
+CPU's + 1): 
+
+BKNUMBUILDS=1
+BKNUMBUILDS=2
+BKNUMBUILDS=4
+
+	If set to YES, the script will open up a completely new source
+tree and patch it.  If NO, the script will assume that you have a kernel
+in place ready to build with any patches already applied. 
+	Only choices (default YES):
+BKOPENFRESH=NO
+BKOPENFRESH=YES
+
+	If you have pcmcia sockets in your system, the script can build
+the pcmcia Card Services modules in much the same way as the kernel
+itself.  If you don't have pcmcia sockets, just leave it at the default of
+NO. 
+	Examples (default: NO):
+BKPCMCIATOBUILD=2.9.11
+BKPCMCIATOBUILD=NO
+	(future option: BKPCMCIATOBUILD=NEWESTPCMCIA)
+
+	Set the appropriate root device here.  If you would like to use
+whatever the current root device is, just leave it like the first example: 
+	Examples (default: script automatically detects current root
+device): 
+BKROOTDEVICE=
+BKROOTDEVICE=/dev/hda3
+
+	This is the location (with trailing slash) where the script can
+find linux-x.y.zz.tar.gz and (if building pcmcia) pcmcia-cs.a.b.cc.tar.gz
+	Examples (default /usr/src/source/kernel/):
+BKSOURCEDIR=/usr/src/source/kernel/
+BKSOURCEDIR=/tmp/
+
+	(BKTMPFILEPREFIX is no longer used...)
+
+	If set to YES, the script will keep the user updated about its
+progress and any errors encountered.  If NO, the script will only keep the
+user informed about errors.
+	Examples (default YES):
+BKVERBOSE=NO
+BKVERBOSE=YES
+
+	This option selects which video mode is used when the new kernel
+boots.  For those that are used to 25 lines by 80 columns, you might want
+to try some of the other choices; the characters get smaller, but you can
+see more on your screen.  If you're not sure which one to try, use '-3'. 
+When the new kernel boots, you can get a list of available modes and
+choose one.  '-2' is 50 X 80, '-1' is the standard 25 X 80, and 0 and
+above are specific to your video card. 
+	If you accidentally use one that you don't like, simply use the 
+' vga=ask' command line parameter when booting or edit lilo.conf to
+permanently select one. 
+	Examples (default '-2', which is 50 lines by 80 columns):
+BKVIDMODE='-3'		#ask at boot
+BKVIDMODE='-2'		#50X80
+BKVIDMODE='-1'		#25X80
+BKVIDMODE='0'		#card specific
+BKVIDMODE='1'		#card specific
+BKVIDMODE='2'		#card specific
+BKVIDMODE='3'		#card specific
+etc, up to the limit of your video card.  Use -3 to find out what that is.
+
+	What text editor would you like to use to edit the Makefile and
+lilo.conf?
+	Examples (default: first found of pico, mcedit, vi, jove, nedit or
+emacs): 
+EDITOR=vi
+EDITOR=pico
+
+	I suspect HOSTNAME, HOSTTYPE, and USER are automatically set by
+the kernel or, perhaps, the RedHat distribution.  If the set command does
+not return the appropriate Architecture, you will have to manually set it
+here.  I am guessing most people will NOT have to do this.  To see if
+these need to be set manually, type the following command: 
+    set | grep -E '^HOSTNAME=|^HOSTTYPE=|^USER='<Enter>
+	If it returns three lines with values similar to the examples
+below, you do _not_ have to set these manually.
+	If not set, HOSTNAME is set to localhost, USER is set to root, and
+HOSTTYPE is set from `uname -m`.
+	Examples:
+HOSTNAME=mymachine.mydomain.org
+HOSTTYPE=i386
+USER=root
+
+
+
+------------------------------------------------------------------------
+
+4 Tech notes and assumptions
+
+- You want to compile kernel version whose number is specified on the command
+  line.  This is the BASE kernel version, even if you will be patching it to 
+  a higher kernel in the patch section.
+- We can remove existing /usr/src/linux-${BKCURRVER} after backing up .config 
+  if it already exists.
+- If we patch up to a higher kernel, it's safe to remove that tree if it 
+  exists.
+- With the exception of those two (possibly same) kernel trees, we don't
+  remove any other kernel versions.
+- If /usr/src/linux exists (generally as a symlink; we check), it can be 
+  removed and recreated to ensure that we do not have links to old kernel
+  header files.
+- Kernel source is in /usr/src/source/kernel/linux-x.y.zz.tar.gz (OK if
+  it is a .tar, tar.bz2, or .tgz).  If it is elsewhere, change BKSOURCEDIR.
+- Patches are numbered files or links in /usr/src/kpatches-x.y.zz
+  I do it this way to ensure they get applied in the user specified order.
+- User will be asked to check free space output and given a chance to 
+  abort if low on space, but the script will continue even if low on space.
+- It is safe to create /usr/src/configs , where backup .config files
+  and logs will be kept.
+- The HOSTTYPE environment variable is set to the architecture we want to 
+  compile under and that all other architectures can be removed from the 
+  source tree.  THIS WILL NOT BE THE CASE if you cross compile for another
+  architecture.
+- This script deletes the code for any architecture other than the 
+  architecture it is currently running on.  If you plan to cross compile, 
+  you may wish to comment out that section (search for ARCHI).
+- Could I have done this is another language?  Sure.  The choice was made 
+  based on the following design considerations:
+	- Speed is not an issue.  gcc, mkdep and friends need to run 
+	  quickly, but very little time is spent in the actual script.
+	- Much of what we're doing involves running shell commands, 
+	  whether they're commands like make or internal ones like echo.
+	- Readability and robustness are important.
+	- This should be able to be run on as many Linux systems as 
+	  possible.  Not all systems will have perl, but I think you'd 
+	  be hard pressed to find a system that doesn't at least _have_ 
+	  bash, even if all the users use tcsh.
+
+
+------------------------------------------------------------------------
+
+5	Files and directories affected by this package
+
+	
+
+/boot/...				New kernel and System.map copied here
+~/.bkrc					User specific choices for buildkernel
+/etc/bkrc				System wide defaults for buildkernel
+/lib/modules/...			Kernel modules copied here
+/tmp/					(probably <2M needed)
+/tmp/BK*				Temporary files that should be deleted at end
+/usr/bin/buildkernel			Actual buildkernel script
+/usr/share/doc/buildkernel-x.yy/	Manuals and docs for this buildkernel (<1M needed)
+/usr/include/asm			Symbolic link deleted and recreated
+/usr/include/linux			Symbolic link deleted and recreated
+/usr/include/scsi			Symbolic link deleted and recreated
+/usr/src/buildkernel-x.yy/		Place where buildkernel package opens up (<1M needed)
+/usr/src/configs/			Dir for backups of config files and logs (<300K per version needed)
+/usr/src/configs/.config.x.y.zz		Kernel x.y.zz most recent configuration
+/usr/src/configs/.version.x.y.zz	Kernel x.y.zz last built version
+/usr/src/configs/.config.mk..a.b.cc	Pcmcia a.b.cc config
+/usr/src/configs/.config.out.a.b.cc	Pcmcia a.b.cc config
+/usr/src/configs/bklog.x.y.zz		Log of kernel build for version x.y.zz
+/usr/src/kpatches-x.y.zz/		User created dir for automatically applied patches (probably less than 5M needed)
+/usr/src/kpatches-x.y.zz/00 to 20	Up to 21 patches for kernel x.y.zz
+/usr/src/linux/				Symbolic link deleted and recreated
+/usr/src/linux-x.y.zz/			Dir created and filled w/ kernel source (probably <70M needed for 2.1.x kernels and below)
+/usr/src/pcmcia-cs-a.b.cc/		Dir created and filled w/ pcmcia source (probably <10M needed, 0M if your system doesn't need pcmcia)
+/usr/src/source/kernel/			holds source for kernel and pcmcia (4-10M per kernel source.tar.bz2, <1M per pcmcia version)
+
+
+
+------------------------------------------------------------------------
+
+6	Credits, in no particular order
+
+	When you come right down to it, this script is able to "see so far
+because it is standing on the shoulders of giants".  The design that went
+into the kernel and pcmcia sources shows in the fact that only about 25
+lines of this almost 2K line behemoth really do anything, and those simply
+call "make" instructions that come with the kernel and pcmcia-cs
+utilities.
+	As linux users, we all owe an immense debt of gratitude to all of
+the kernel developers, distribution maintainers, and GNU authors.  Bravo! 
+I'm glad I've finally found a way to contribute something back. 
+	Thanks to Ben Deliduka for how to identify the number of CPU's in
+a system.
+	Thanks to Brian Ward, the author of Kernel-HOWTO.  It's been a
+while, but I got my start with kernels in that document.  
+	Many thanks to my original Linux mentor, John Antram.  
+	The version checks at the beginning of the run come from Chris 
+Ricker's "Changes" file in the Documentation directory of the kernel 
+source tree.  
+	Erik Wheeler, Tom Jiamachello, and Ross Carlson have been kind
+enough to offer ftp space for my various software projects - with no
+strings attached at all!  That's why they get this unsolicited plug - if
+you have any interest in antiques and collectibles, www.ontique.com and
+www.collectoronline.com might just be sites you visit regularly.
+	Netpedia has also graciously offered web space to Open Source 
+developers with no strings attached; I've taken them up on their offer.  
+Thanks much!
+	Michael Elizabeth Chastain, who showed that "make oldconfig" 
+could replace the ncurses dependant hands-off configuration I used to use.
+	John Carol Langford <jcl@gs176.sp.cs.cmu.edu> offered the idea and
+initial patch for implementing BKFTPSITE, allowing people to use a 
+kernel mirror site of their choice.  Thanks for taking the time to help.
+	Nick Silberstein <nick@fluentcomm.com> pointed out that Buildkernel 
+doesn't detect when make xconfig fails.  Thanks, Nick; it should now.
+	Al Tourlakes originally wrote in with a question about using 
+buildkernel.  When I suggested he write up a few notes to make the 
+documentation clearer, he wrote up the entire "Intro to new users 
+section" (Section 1 of this document).  I sincerely appreciate his 
+contribution.
+	Steve Anichini <anichini@ariel.isdn.uiuc.edu> and Mark McCorkle 
+<mccorkle@surfsouth.com> for their suggestions about using passive mode
+ftp to work with some firewalls.  I've made that the default mode for 
+ftp, and will include a promised patch to make it a run-time option 
+when that's ready.
+	David Stern, my colleague and beta tester for more than one, ahem, 
+incomplete application I've written.  Thanks for the constructive 
+criticism.
+	Adam Spiers <adam@spiers.net>, who sent in a _boatload_ of fixes, 
+improvements and cleanups for 0.89.  His nudging was part of what got 
+1.00 out the door.  I really appreciate the amount of effort he put in.
+	Finally, my thanks and love go out to my wife, Debra, who has
+supported me even when my projects are just a few microns off of
+gibberish. 
+	Bob DeRosa and Bascom Global Internet Services for sponsoring
+some of the work on the bkrun-pctel module and being willing to 
+place that work under the GPL.
+
+	The buildkernel package was written by William Stearns
+(wstearns@pobox.com).  See section 8 for copyleft information.
+
+------------------------------------------------------------------------
+
+7 Version summary
+
+V1.06	(Jan-Apr 2002, development, use with caution)
+	- restructure of the "ALL" target in modules
+	- BKLIBDIR set for directory with modules
+	- First grub support
+	- First INSTALLTAR support, isn't working yet.
+	- iptables module
+	- cml2 module
+
+V1.05	(Sep 16, 2001, stable release)
+	- the "sam" package had to be renamed to samlib, no other
+	  changes.
+
+V1.04	(Aug, 2000, stable release)
+	- New alsa sound compile
+	- don't delete um and asm-um directories
+	- Handle versions of tar that don't like creating directories via a symlink
+	- The wrap function has been moved into the sam library - install sam first.
+
+V1.03	(May 09, 2000, even more stable release)
+	- This one's looking very good, but may still have a few smaller errors.
+	- cleanups: bkrc.
+	- thinko fixed in bkrun-freeswan and cipe.
+	- pctel quoting and some other problems fixed.
+
+V1.02	(May 09, 2000, moderately stable release)
+	- This one's looking a little more stable.  Those interested in using
+	  the external modules or developing their own should definitely be
+	  using 1.02.
+	- Cipe and freeswan external modules are joined by code for the 
+	  pctel winmodem driver.  Modules can now pull down their own source.
+	- Function to get a file from ftp or http.
+	- POSTINIT and POSTMINVERCHECK are no longer used.
+	- bzImage is now the default build type.
+
+V1.01	(Apr 25, 2000, test release)
+	- There are a number of changes in this version.  Please treat this as
+	  a developers release; you should continue to use 1.00 if you're
+	  looking for a stable release.
+	- Added line wrapping support.  Somewhat slow, but cleans up the code.
+	- Now fingers finger.kernel.org
+	- Code cleanups for {} around vars,
+	- First pass at supporting external scripts for external module
+	  compiles.  Cipe and freeswan included.  PLEASE NOTE!  The syntax for
+	  these modules and config files will likely change between now and
+	  the next version.
+	- Now opens and patches in /usr/src/linux, later renamed to 
+	  /usr/src/linux-{version}.
+	- minor fixes
+	- replacing spaces with tabs.  Sorry, Adam, but at least it's consistent.
+	
+V1.00	(Dec 27, 1999)
+	- _Many_ thanks to Adam Spiers <adam@spiers.net> who contributed
+	  a bunch of fixes and improvements.  His changes are marked with
+	  [AS].
+	- [AS] Log to /tmp/BKlog.$$ to improve security.
+	- [AS] Fix check for multiple running buildkernels.
+	- [AS+WLS] Use type -path to see if an executable exists.
+	- [AS+WLS] Misc cleanups.
+	- [AS] Don't extract permissions from tars.
+	- [AS] Stop unset'ing variables at the end - Adam is right that bash
+	  does this automatically.
+	- [AS] Improvements to the patch process to allow compressed patches, 
+	  still under development.
+	- [AS] Fix return code test to see if make succeeded.
+	- Test for whether make xconfig succeeds (Nick Silberstein).
+	- Don't remove directories if HOSTTYPE is not one of the arch dirs.
+	- Include Al Tourlakes' intro in buildkernel.doc.
+	- Beep when user interaction is needed, the script exits due to 
+	  an error, or the user needs to press enter to continue (Al 
+	  Tourlakes' suggestion).
+	- Default to passive mode ftp to work with some firewalls.  Let me 
+	  know if this causes problems.
+	- Try to avoid yanking sparc64 code when building on sparc - untested, 
+	  but no worse than the previous code.
+	- Increment the compile number if /boot/{b}zImage|System.map-version-compile
+	  exists.  Actually, keep incrementing it until neither exists to avoid 
+	  overwriting an old kernel.
+	- first pass at Sparc silo support.
+	- [AS] Handle multiple colons in `file` output.
+
+V0.89	(Mar 7, 1999)
+	- fixed typos in variable names.  Once again, many thanks to
+	  John Langford for catching the error.
+	- Allow user to set the extension type to download.
+
+V0.88	(Feb 24, 1999)
+	- patch process creates /usr/src/linux.ac for those using Alan 
+	  Cox's prepatches.
+	- Accomodate SMP in Makefile or in standard configuration.
+	- Check return value from the kernel make rather than testing 
+	  for the existance of the kernel file afterwards; that file 
+	  may exist (but not be bootable) after a failed build.
+	- build old or new ksymoops.
+	- use an ftp.kernel.org mirror instead of ftp.kernel.org.
+	  Many thanks to John Langford for suggesting the BKFTPSITE 
+	  idea and an initial patch implementing it.
+
+V0.87	(Nov 22nd, 1998)
+	- Oops!  2.0.x really needs make dep, so I added make dep and make clean
+	  if the first build fails.
+	- make menuconfig <<xy replaced with make oldconfig for interactive=no.
+	- First widely announced version; sent out to c.o.l.a, freshmeat, 
+	  lsm, redhat-announce.
+
+V0.86	(Sep 2, 1998)
+	- Finally get the logic for .config backup and restore right
+	- Minor documentation updates
+	- Added "-k" to modules and pcmcia builds to keep them going if 
+	  a particular module build fails; at least the others will get 
+	  built.
+	- use patch --ignore-whitespace
+	- build and install ksymoops
+
+V0.85	(June 17, 1998)
+	- Accomodate change in Makefile SMP= line
+	- Other small changes.
+
+V0.84	(Feb 8, 1998)
+	- Minor documentation updates
+	- RPM/SRPM format provided (noarch)
+	- rpm's uploaded to ftp.redhat.com/pub/Incoming
+
+V0.83	(Feb 8, 1998)
+	- Kernel .tar.bz2 supported
+	- A little more verbosity about what's going on.
+	- Made script a little quieter when verbose=no
+	- Check for existing config files also looks in /usr/src/configs
+	- manually run make symlinks in non-interactive mode
+	- Tested --BKINTERACTIVE=NO #ZZZZ
+	- Started to unset internal variables as soon as they're no longer 
+	  needed.
+	- Use `type -path X` instead of `which X | grep -v '^which'`
+	- TURBOSTART-NEWESTSTABLE needs to be tested..now points to right 
+	  machine #ZZZZ
+	- Hmmmm... BKINTERACTIVE=NO doesn't work because we have to run at 
+	  least one of the make configs.  #ZZZZ
+	- show package versions at header time.
+
+V0.82	(Dec 7, 1997)
+	- Command line parameter help
+	- Makefile finally works.
+	- Script handles kernels 1.0.x-1.3.x, 2.0.x-2.7.x, 3.0.x-3.3.x and 
+	  4.0.x-4.1.x
+	- cleaning out some fixme's
+	- careful check that rm's and rmdir's always specify complete paths
+	- replaced /tmp/BKMODULE_STATUS, /tmp/BKKERNEL_VERSION, and 
+	  /tmp/BKversion with eval's.  I just _knew_ something like eval
+	  existed in bash.
+	- replaced BKMAJOR with VERSION.PATCHLEVEL, BKSUBLEVEL with SUBLEVEL
+	- explicitly add reference to GNU copyleft in all files.  Include 
+	  COPYING in package.
+	- added TURBOSTART-NEWESTSTABLE script to really get users going 
+	  quickly.
+
+V0.81	(Nov 23, 1997)
+	- added BKLOGFILE and logging.
+	- numerous, ahem, errors fixed.
+	- BKTMPFILEPREFIX removed.
+	- Timing of major sections added
+	- Command line parameters. Ugh.
+        - BKKERNELTOBUILD and BKPCMCIATOBUILD added.
+	- _lots_ of smaller features and fixes.
+	- released to linux-kernel list
+
+V0.8
+	- Broken up into buildkernel, buildkernel.doc, bkrc, Makefile, and
+	  QUICKSTART
+	- Multilevel option file processing with defaults partly done
+	- Many little cleanups.
+	- released to a small group of beta testers
+
+V0.7
+	- User can specify NEWESTSTABLE or NEWESTBETA and script will 
+	  figure out what that is and download it.
+	- Start using ~/.bkrc
+	- Not publically released.
+
+V0.6
+	- Added support to build pcmcia-cs too.
+	- Not publically released.
+
+V0.5
+	- Initial test version, builds kernel.
+	- Not publically released.
+
+------------------------------------------------------------------------
+
+8 Possible future enhancements
+
+8.1 Help wanted (how do I do these?)
+
+        There are a few things I know I need help with.  Can anyone shed
+some light on any of the following?
+
+- Are the video modes used in rdev consistent across video chipsets?  Can 
+  I be sure that if, say, mode 4 is 132x43 on my machine that that will 
+  hold true on all systems?  If not, is there a command I can run to convert 
+  back and forth between 80x143 and 4?
+- How well does this do on non-Intel systems?  Do I delete the right 
+  /usr/src/linux/arch subdirectories?  How do I configure MILO and SILO?
+- How well does this do on non-RedHat or non-FSSTND systems? Do I, ummm, 
+  well, delete any files I shouldn't?  _Please_ let me know.  I'd rather 
+  be conservative.
+- I'm looking to remove the ap1000 and sbus directories, and perhaps others.  
+  Which architectures need them?  Are there other directories that could 
+  also be removed?  Make complains when I toast the directory completely; 
+  could I remove everything but the actual directory and Makefile?
+- I've only used lilo as a boot manager.  If you use a different boot 
+  manager, please let me know how I can install a new kernel in it.  How 
+  could I handle copying the kernel to a dos partition for loadlin?  How 
+  should I handle syslinux?
+- What's the most robust way to tell whether the ncurses libraries are 
+  installed?  
+- "depmod -a 2.1.71" always seems to return unresolved dependencies.  Should
+  we even try to run it before we reboot into it?  I don't see the value as 
+  the boot process should run it anyways.  Is there any way to specify the 
+  kernel image we should be depmod'ing against?
+- Can I avoid specifically running "make dep" on the logic that the make
+  process automatically creates any needed dependencies on demand?  Not 
+  running might reduce the number of modules that need to be recompiled...
+
+8.2 New features (adding something that couldn't have been done before)
+- rpm autoinstall if missing compiler, etc.... ooooh...
+- check for existance of all necessary commands
+- use ping -c 5 -n -q ftp.us.kernel.org to check connectivity
+- Intro to use if BKBUILDCOUNT=0
+- BK parameter: --CURRENTTREE looks for single /usr/src/linux or 
+  /usr/src/linux-x.x.x, calculates version from Makefile there, renames and 
+  relinks, complains if more than one real directory
+- Autodetect low disk space on usr/src for default on clean
+- patch up to 5 versions
+- autodetect HW and force into 3 configs.  Hmmm.  Ugh.
+- ./buildkernel 2.0/2.1; check last patchlevel
+- use BUILDUSER=ROOTONLY or a user or ANYONE
+- when non-root, use "su -c 'command_to_run' root" for root-necessary 
+  commands, even if BKINTERACTIVE=NO.  Document in BKINTERACTIVE.  Group 
+  these commands together.
+- handle BKPCMCIATOBUILD=NO
+- /usr/src/ settable?
+- HELPFILE=
+- Show summary of what was successfully done. (!!!! entries?)
+- Show all bkwarn entries from the log file at the end
+- make trap routine for Ctrl-C with cleanup: EXIT, HUP, INT, QUIT, TERM?,
+  trap 'command' SIGNAL w/o 'SIG' 
+- let user know when an Internet connection must be started if ping fails
+  and when the connection can be dropped.
+- --BKPATCH=/x/y/z added after existing patches
+- if patching fails, move patch higher in the list.  If #1, remove
+- --BKLOCK saves last field to ~/.bkrc for future use.
+- User can input a file of parameters in .config to force.  BK removes any old
+  lines and inputs the new, without removing other parameters with these as 
+  substrings.
+- --RESTARTAFTER= with options for different places.
+- .lsm entry
+- show contents of .pinfo files for description of each patch.
+- Allow user to source do_before, do_between, and do_after script fragments; 
+  document available environment variables.
+- show all build warning lines at quit:
+	- 'warning'
+	- ^XXXX... lines
+	- has not included config file
+	- *** (from make)
+	- defined but not used
+	- (and other failure?)
+- ask user if they want to mail a summary (short=versions, errors, final 
+  status, long=all environment vars, command line, entire bklog) of the build 
+  process to Bill.
+- show how much space was used by the full open of the kernel
+- add --BKBUILDMONO to force a non-module == monolithic kernel but leave
+  .config the way it was.
+- show changes made and new versions of all edited files.
+- filter out common gcc parameters (-Wall, -pipe, etc) to make a cleaner 
+  display.
+- FEEDBACK=
+	- NEVER		Never mail any results to author and never ask again
+	- ERRORS	Automatically mail verbose output if errors occur
+	- BRIEF-ONCE	Mail brief output, then ask again
+	- VERBOSE-ONCE	Mail verbose output, then ask again
+	- NO		Not this time, but ask at the end about future times
+	- SHOWME	print out info so user can give feedback manually
+- insert edited Makefile, .config, config.mk, config.out into log file.
+- CLP to restart build at make clean. (suggestion from David Stern)
+
+8.3 Details (clean up or changing the way existing features implemented)
+- Check that pcmcia clean is done after if BKMAKECLEANAFTER=YES
+- newestkernel - onlyifnewer than last build (correct?)
+- log all temp files used to BKTEMPFILES, delete all at end
+- clear all BKvariables at the end
+- careful check of necessary variables; are they set under all circumstances?
+- copy back up modules directory
+- list of files affected.
+- IF BKINTERACTIVE=no: set pcmcia options automatically
+- If a patch is still gzipped, unzip it automatically.
+- function to download a file from an ftp site.
+- function to replace a parameter in a configuration file
+- check that uniprocessor -> #SMP is also there as multiprocessor -> SMP
+- don't backup .version in configs
+- openfresh=no => makecleanbefore=no
+- command line parameters; make clean=x =>makecleanbefore and after=x
+- move all interactive stuff to the beginning or end so the builds can 
+  continue
+- run ftp's in background so builds can continue, flags to tell when download
+  done.
+- check pwd's everywhere there's a dangerous command
+- put in symlinks in the /boot directory
+- fix incorrect lilo label if user picks zImage filename
+- .rpm dependencies on all (required) necessary build tools
+- .deb format
+- symlink /boot/System.map-${BKIMAGEVER} to /boot/System.map - give rc.local 
+  scriptlet that does this.
+- rpm signature on packages
+- can NUMBUILDS be legally greater than 17?  If so, allow it.
+- fix "am I running" check.  Allow the user to continue anyways if they want.
+- pull down new .version (or erase) if we patched to a new version.
+- Makefile: set ARCH = alpha
+- fix /proc/cpuinfo check on alpha
+- check for existence of .config before main kernel build
+- default to make config on alpha...?
+
+
+8.4 User configuration
+- 7 level preference check: (list of files to load, only /etc/bkrc can set 
+  BUILDUSER, none can do BKSCRIPTVER, version specific can't do BKKERNELTOBUILD, 
+  Security checks on files and in-file variables; filter out bad.
+  0 hardwired defaults in scripts
+  1 system defaults in /etc/bkrc
+  2 user defaults in ~/.bkrc
+  3 command line parameters (overrides everything else?)
+  4 figure out what version is, then version specific 
+    /usr/src/configs/.bkrc.version
+  5 /usr/src/configs/.bkrc.version.onetime carryover from previous failed build 
+  6 sanity checks on current variables, warn user of bad vars, uppercase 
+    all vars, tell user of unknown BK* vars.
+  7 display (and log if logging) final preferences before start
+- on every exit, tell user where to get help and change parameters.  generic 
+  exit function that cleans up, sets /usr/src/configs/.bkrc.version.onetime, 
+  and exits
+- if failed build, set a ~/onetime.bkrc 
+	BKOPENFRESH=YES
+	BKMAKECLEANBEFORE=YES
+- /etc/bkrc; check, create, populate with defaults
+- User settable preferred ftp site
+- Autorotate through ftp sites, autofallback to ftp.us.kernel.org if doesn't 
+  exist
+- All conf settings to ~/.bkrc, conf setting documentation and 
+  documentation to other file
+- BKMOOD=AGGRESSIVE/CONSERVATIVE
+
+8.5 Finished (or at least generally implemented :-) ) features:
+- bkwarn and bkstatus call function that displays string w/ dashes/x's, 
+  bkstatus checks for BKVERBOSE=YES.
+- remove newver kernel tree if it exists
+- allow newestbeta or neweststable, w/ download
+- ./buildkernel beta/stable with autoftp if newer (use finger)
+- pcmcia auto build
+- BKLOAD=nice/nothing/mean => +10,0,-5
+- Check to see that only one buildkernel is running.
+- auto depmod pre reboot
+- rpm -e if exist rpm and rpms.
+- check UID and suggest possible difficulty if not root
+- global display of number of kernels built with this utility
+- have image verion variable
+- check for existance of Makefile in linux and pcmcia-cs as source file check
+- handle non-link /usr/src/linux more gracefully
+- relink /usr/include/asm|linux|scsi
+- copy System.map in /boot/System.map-${BKIMAGEVER}
+- copy kernel to /boot/${BKBUILDTYPE}-${BKIMAGEVER}
+- Automatically try bzImage if zImage doesn't work
+- use $* for command line parameters
+- change name to buildkernel
+- BKTMPFILEPREFIX=/tmp/BK ... later removed.
+- all user config and internal variables have BK at the beginning
+- If BKROOTDEVICE="", check mtab for current
+- split BKMAKECLEAN into BKMAKECLEANBEFORE and BKMAKECLEANAFTER
+- BKCONFIGTYPE=xconfig,menuconfig,config.  Default: if DISPLAY=* use xconfig, 
+  if (ncurses?) installed use menuconfig, else config.
+- feed correct lines into lilo block
+- filter out which's error message from EDITOR hunt
+- detect number of CPU's to set BKNUMBUILDS (/proc/cpuinfo), thanks Ben.
+- use mtab to autodetect root if not otherwise set
+- cd /whatever dir at the beginning of each section
+- elapsed time display of major build sections.
+- BKLOGFILE=  , rotate one back
+- log to /usr/src/bklog, /var/log/bklog ~/bklog ?
+- add log header for date, environment variables, etc.
+- BKLASTBUILTxy=x.y.z
+- If .config does not exist, get the .config from the last kernel built in 
+  this series.
+- BKVIDMODE configurable
+- Remember last kernel built in this series
+- get .config from last kernel built in this series if none exists.
+- handle --help w/ quick help
+- handle --version w/ name, version and contact info.
+- no more sleeping; "read BKJUNK" if a user pause is necessary
+- use BKPCMCIATOBUILD instead of ${2}
+- Autoset SMP=1 in Makefile based on number of processors.
+- changed all BKCURRVER's to BKKERNELTOBUILD's
+- I've never made a makefile before; it shows.  Since buildkernel is a
+  shell script, I don't need any compile section, but I would like to have
+  an install and disttar section.  (Turns out I had 8 spaces instead of a 
+  tab at the beginning of the first command.)
+- fill ~/.bkrc with defaults, commented out, with explanations if it didn't
+  exist.
+- detect whether ncurses not installed and use config
+- case BKVIDMODE to determine what video mode is being set and let the user 
+  know.
+- When checking free space, subtract current tree if BKOPENFRESH=YES
+- Show a essential package versions at header time.
+- .noarch.rpm format
+- Handle case where proc filesystem not in use or /proc/cpuinfo doesn't
+  exist, and warn user that /proc/cpuinfo may be *wrong* if, for example,
+  running a UP kernel on an SMP machine.
+- document required apps to run script.
+- use patch --ignore-whitespace
+- build and install ksymoops
+- Caldera puts libncurses in /lib, not /usr/lib; look there
+- Don't remove directories if HOSTTYPE is not one of the arch dirs.
+- change lilo section label and system.map name if zImage name changed.
+  Keep bumping up -n until we get to an unused zImage/map/section.
+
+------------------------------------------------------------------------
+
+9 Copyleft
+
+    Buildkernel is used to create a new linux kernel from the raw source
+    and patches.
+    Copyright (C) 1997-2002 William Stearns <wstearns@pobox.com>
+
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+
+    The author can also be reached at:
+	William Stearns
+email:	wstearns@pobox.com	(preferred; permanent email address)
+web:	http://www.stearns.org
+snail:	6 Manchester Dr.
+	Lebanon NH, 03766
+
+
+------------------------------------------------------------------------
+
+10 Successes (and, in theory, failures :-( )
+
+	The following are the specific versions and environments where 
+buildkernel has successfully built a kernel.  Omission from this list is
+_not_ and indication that it won't work, just that I haven't actually 
+gotten a report that it does.  If your build environment matches one of 
+each of the following categories, I'd feel pretty confident that you'll 
+have similar success.
+
+Architecture:
+	- Uniprocessor ix86 (both UP and SMP kernels built for this)
+	- SMP ix86 (SMP kernel)
+
+Boot loader
+	- Lilo: 0.19-0.21
+	- Direct copy to floppy
+	- Silo: untested, but likely to work
+
+C library
+	- libc: 5.3.12
+	- glibc: 2.0.6, 2.0.7, 2.0.109-0.990109, 2.1.1
+
+Compiler
+	- gcc: 2.7.2.1, 2.7.2.3
+	- egcs: 1.1b
+
+Distributions:
+	- Redhat: 4.2 (libc 5), 5.0-5.2 (glibc 2 = libc 6)
+	- Caldera Open Linux 1.2.0 (libc 5)
+	- Possible success on Suse 6.1
+
+Kernel
+	- 2.0: .31-.33
+	- 2.1: .64-.67, .69-.74, .76, .77, .79-.82, .84, .85, .88-.97, 
+               .99-.101, .103-.105, .107-.113, .116-.120, .122-.127, .129-133
+	- 2.2: .0-.5, .7
+	- In short, I expect any 2.0, 2.1, 2.2 or 2.3 kernel to build.
+
+Make
+	- GNU make: 3.74, 3.76.1
+
+Pcmcia-cs
+	- 2.9: .7, .11-.13
+	- 3.0: .0, .1, .3-.9, .10 (pre-apr-22)
+
+Shell
+	- bash 1.14.7, 2.02.1(1)
+
+	The following are version and/or environments with which 
+buildkernel has at least one known incompatibility.
+
+Boot loader
+	- Milo
+	- I don't know how to configure these, but would be glad to add
+support if someone could show me how.  I strongly suspect that the kernel
+and modules will build correctly; they just won't be installed into
+Milo/Silo. 
+
+Shell
+	- tcsh.  When running under tcsh, buildkernel does not correctly
+identify the system architecture - to be fixed.  For the moment, set
+root's shell to bash and login fresh to run.  I believe current versions 
+of buildkernel will at least avoid deleting _all_ the arch specific
+directories, which was the original problem.
+
+------------------------------------------------------------------------
+
+11	System requirements, including required binaries
+
+	The short version of this section is that if you were able to 
+compile a kernel before using buildkernel, you should still be able to
+using buildkernel.  However, this script uses some additional commands 
+to be able to make intelligent choices about your environment.
+	More specifically, the following commands are necessary to be 
+able to build a kernel.  It's not yet complete; if you find one I've 
+missed, please let me know.
+	The first column is the command, the second column is where that
+command is located on my system, and the third column is the name of the
+package (xxx.tar.gz, xxx.rpm, xxx.deb, etc.) that you might need to
+install if this command is missing.  ftp.redhat.com, ftp.debian.org,
+ftp.caldera.com, ftp.cdrom.com, or metalab.unc.edu/pub/Linux are good
+places to look for any packages you're missing. 
+	Don't panic if your setup and mine don't match; the important part
+is to have these commands somewhere in your path.  In fact, this is 
+really not worth panicking about at all; these are standard tools on
+a Linux system.
+
+Internal bash commands:
+- cp					bash
+- ls
+- mv
+- pwd
+- rm
+- type
+
+Installing the buildkernel package:
+- install	/usr/bin/install	fileutils
+
+Basic build:
+- as		/usr/bin/as		binutils
+- bash		/bin/bash		bash
+- cat		/bin/cat		textutils
+- du		/usr/bin/du		fileutils
+- df		/bin/df			fileutils
+- find		/usr/bin/find		findutils
+- file		/usr/bin/file		file
+- gawk		/bin/gawk		gawk
+- egrep		/bin/egrep		grep
+- gcc		/usr/bin/gcc		gcc
+- genksyms	/sbin/genksyms		modutils
+- ld		/usr/bin/ld		binutils
+- make		/usr/bin/make		make
+- mkdir		/bin/mkdir		fileutils
+- ln		/bin/ln			fileutils
+- rdev		/usr/sbin/rdev		util-linux
+- sed		/bin/sed		sed
+- tr		/usr/bin/tr		textutils
+- wc		/usr/bin/wc		textutils
+- which		/usr/bin/which		which
+
+If opening new kernel:
+- bunzip2	/usr/bin/bunzip2	bzip2
+- tar		/bin/tar		tar
+- gunzip	/bin/gunzip		gzip
+
+If downloading kernel or pcmcia-cs
+- finger	/usr/bin/finger		finger (or NetKit-B)
+- ftp		/usr/bin/ftp		ftp (or NetKit-B)
+
+If using interactive mode
+- an editor whose name is set in EDITOR
+
+If patching:
+- patch		/usr/bin/patch		patch
+
+If copying to floppy:
+- mount		/bin/mount		mount
+
+If building modules:
+- depmod	/sbin/depmod		modutils
+
+If using ncurses to do a full-screen menuconfig:
+- ncurses	[/usr]/lib/libncurses*	ncurses
+- ncurses headers			ncurses-devel
+					may need ncurses-devel-compat too
+
+To compile ksymoops:
+g++		/usr/bin/g++		egcs-c++ (or gcc-c++)
+
+Optional:
+- nice		/usr/bin/nice		sh-utils
+- rpm		/bin/rpm		rpm
+
+
+------------------------------------------------------------------------
+
+12	Troubleshooting
+
+	If something doesn't work as expected, here's what to do.
+	The first step in any troubleshooting is to get a clear pcture 
+of exactly what is wrong.  Do you see error messages and see the 
+build process halt?  Does the kernel build fine, but fail to boot?
+Perhaps the new kernel boots but you get new error messages.  Does some 
+piece of hardware work fine with one kernel but not with the kernel you 
+just built?
+	The next step is to look is the buildkernel log.  Error messages 
+from the build process commonly scroll off the screen too quickly in a 
+normal build; with buildkernel, no problem.  The log can be found as
+/tmp/BKlog, /usr/src/linux/bklog, or /usr/src/configs/bklog.x.y.zz.  
+If an error occured during the build process, it should show up near the 
+end of the file.  Is there a "command not found" error?  Perhaps this 
+command is needed for the build but is not installed on your system.
+	At the beginning of the log file the script records the version
+numbers of certain commands on your system.  Some of these commands must
+be at a certain level for kernel x.y.zz to build or boot.  Compare the
+versions of the commands on your system (recorded in bklog) against the
+minimum requirements in /usr/src/linux/Documentation/Changes. 
+	While buildkernel tries to check available drive space at a 
+couple of points during the build, it's still possible that you ran out 
+of room during the build.  Use the "df<Enter>" command.  Are any of 
+your partitions under 5000 (5M) in the "Available" column?  Try clearing 
+out some space and starting again.
+	Check in the log for any buildkernel error messages (try cat
+/tmp/BKlog | grep '^XX'<Enter>).  These errors are not always fatal, but
+might give a clue as to what went wrong.  Note that this method will
+_only_ show error messages from buildkernel itself.  You'll need to
+manually inspect the log to find error messages from gcc, rm, etc. 
+
+	If a particular piece of the kernel does not compile and you're
+reasonably certain that you have all the required build tools and 
+they're new enough, it could be that that piece of the kernel doesn't 
+work.  While quite rare for the stable kernels (anything with an even 
+second number in the version, like 2.0.12), it does happen in the 
+development kernels (anything with an odd second number, like 2.1.12).  
+Let's say that the build process fails while trying to build cdrom.o.  
+You've got three choices; 1) inspect the source code and fix the 
+problem, 2) decide you're going to live without cdrom support until 
+it's fixed, or 3) use a kernel where cdrom support _does_ work until 
+this problem is fixed.  Option 2 is as simple as restarting the build 
+process and choosing "N" for cdrom support when you choose the kernel
+configuration.  You can always turn it back on when you get a kernel 
+whose cdrom support works.
+	In this situation you _may_ wish to post a notice of the problem
+to the linux-kernel mailing list.  The people deepest into kernel
+development discuss kernel design and errors with both the stable and
+development series there.  Try to include details about your current
+configuration.  If you can show a configuration where the problem occurs
+and a configuration where the problem does _not_ occur, this can help a
+great deal.  While it contains almost everything relevant to the problem,
+I would _not_ suggest including the BKlog in email to this mailing list
+because it can be hundreds of kilobytes large.  Instead, post the file on
+an ftp or web site, include a pointer to it in your message, and offer to
+email it to anyone who asks.  In that way, all the details about the build
+are available to those interested in your problem and you don't piss off
+those on slow email links. :-(
+	A final note about linux-kernel; the only posts that should go 
+there are ones _directly_ related to kernel development. That said, 
+if you want to subscribe to the list, send a message to 
+majordomo@vger.rutgers.edu with "subscribe linux-kernel" in the body. 
+
+	Hmmm.  Still can't find the problem?  If you think that the
+buildkernel script is part of the problem, send me an email about it to
+Bill Stearns, wstearns@pobox.com.  Please put [buildkernel] in the subject
+line and include the log file as an attachment (or at the end of the
+message if your mail software doesn't like attachments.  I don't mind
+attachments of this size.  Include a brief description of the symptoms and
+I'll do my best to help you.  Depending on my workload at the time, I may
+even help you work through problems that aren't in buildkernel.  
+
+	For more background on just what the script is actually doing, see
+the KERNEL-HOWTO.  The most recent version of this can be found at
+http://metalab.unc.edu/linux/HOWTO/Kernel-HOWTO.html .  This describes the
+build process rather well (it's where I got my start in building kernels
+many years back). 
+	Frohwalt Egerer used to maintain the Kernel mailing list FAQ; 
+a marvelous source of kernel related gems and tidbits.  I think his 
+version was at http://kernelfaq.iconsult.com  .  The newer (and actively
+maintained) version is at http://www.tux.org/lkml/  .
+
+------------------------------------------------------------------------
+
+13	FAQ's
+
+Q
+	Couldn't this be simpler?  
+A	
+	Sure, try this script by Jim Bray <jb@as220.org>, submitted to the
+linux-kernel mailing list:
+  I finally automated the patch-and-build after typing all this
+a few hundred times or so:
+
+#!/bin/bash
+#kmake: patch if given, and make kernel
+set -v
+cd /usr/src
+case $1 in 
+  patch-*.gz) zcat $1 | patch -p0;;
+esac
+cd linux || exit 1;
+find . -name "*.rej" -exec sh -c "echo REJECTS; kill 0" \;
+find . -name "*.orig" -exec rm \{\} \;
+find . -size 0  -exec rm \{\} \;
+make oldconfig && make dep && make clean && make zlilo && make modules &&
+make modules_install
+
+	If you have your source in place, and any patches applied, I think 
+you could even use:
+
+#!/bin/bash
+cd /usr/src
+make oldconfig dep clean zlilo modules modules_install
+
+	Haven't tried it, though.
+
+Q
+	I used buildkernel to install the latest kernel.  Everything went fine.
+When I tried to boot the kernel, it said "No setup signature".  What's
+this?  I don't believe its a buildkernel problem, but I don't know.
+A
+	You might want to check back over the build log
+(usr/src/linux/bklog).  Look through for errors or problems during the
+build.  In particular, search for the error:
+"System is too big. Try using bzImage or modules."
+	One possibility is that you're building a 2.2.x kernel that's too
+big to be stored in the zImage format (search for "bzImage" in bklog).  If
+the kernel build complains that the image is too large, try adding:
+
+--BKBUILDTYPE=bzImage
+
+to the buildkernel command line and rerun (or add:
+
+BKBUILDTYPE=bzImage
+
+to /etc/bkrc to build this larger kernel type by default).
+					
+
+------------------------------------------------------------------------
+

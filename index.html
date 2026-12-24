@@ -1,0 +1,162 @@
+<html>
+<head>
+<title>Buildkernel script home page</title>
+</head>
+<body>
+<h1>Current version - 1.06</h1>
+<p>New - <a href="buildkernel.doc">Al Tourlakes' Completely Unauthorized 
+Introduction</a>; Buildkernel from a new user's perspective.  Well 
+worth the read if building your own kernel seems intimidating.  See 
+the Files section.</p>
+
+<h1>Introduction</h1>
+<p>Rather than go into a massive web page about it, I'd rather spend 
+time on the actual script.  I'll just include some basic information here.</p>
+
+<p>The buildkernel script is an intelligent tool that will build a 
+new linux kernel for you.  It is designed to be easy so that 
+a novice can use it.  At the same time, it is flexible and
+powerful enough that it can be useful for experienced users.  Please 
+see the documentation files below for more details.</p>
+
+<h1>Versions and Installation</h1>
+<p>(Please note that Buildkernel now requires the <a href="http://www.stearns.org/samlib/">
+Samlib</a> library.  Please install that before installing Buildkernel.
+<p>Current development version: <a href="buildkernel-1.06.tar.gz">1.06</a></p>
+<p>Current development version in rpm format: <a href="buildkernel-1.06-1.noarch.rpm">1.06 RPM</a></p>
+<p>Current development version in src rpm: <a href="buildkernel-1.06-1.src.rpm">1.06 SRC RPM</a></p>
+
+	<p>1.06 includes preliminary grub, iptables, and cml2 support. 
+Some of these pieces may not work yet.  Unless you specifically need one
+of these, stick with 1.05.</p>
+
+<p>Current stable version: <a href="buildkernel-1.05.tar.gz">1.05</a></p>
+<p>Current stable version in rpm format: <a href="buildkernel-1.05-1.noarch.rpm">1.05 RPM</a></p>
+<p>Current stable version in src rpm: <a href="buildkernel-1.05-1.src.rpm">1.05 SRC RPM</a></p>
+
+<p>If you have an rpm based system (RedHat, Caldera, SuSE or Mandrake), here's how to 
+get going:
+<ol>
+<li>rpm -Uvh http://www.stearns.org/samlib/samlib-0.2-0.noarch.rpm&lt;Enter&gt;
+<li>rpm -Uvh ftp://buildkernel.stearns.org/pub/wstearns/buildkernel/buildkernel-1.06-1.noarch.rpm&lt;Enter&gt;
+<li>buildkernel NEWESTSTABLE&lt;Enter&gt;
+</ol>
+</p>
+
+<p>If not:
+<ol>
+<li>Download samlib-0.2.tar.gz to /usr/src
+<li>cd /usr/src&lt;Enter&gt;
+<li>tar -xzvf samlib-0.2.tar.gz&lt;Enter&gt;
+<li>cd sam-0.2&lt;Enter&gt;
+<li>make install&lt;Enter&gt;
+<li>cd /usr/src&lt;Enter&gt;
+<li>Download buildkernel-1.06.tar.gz to /usr/src
+<li>tar -xzvf buildkernel-1.06.tar.gz&lt;Enter&gt;
+<li>cd buildkernel-1.06&lt;Enter&gt;
+<li>make install&lt;Enter&gt;
+<li>buildkernel NEWESTSTABLE&lt;Enter&gt;
+</ol>
+</p>
+
+
+Here are the previous versions:
+<ul>
+<li>1.05 <a href="buildkernel-1.05.tar.gz">tar</a>, <a href="buildkernel-1.05-1.noarch.rpm">rpm</a>, <a href="buildkernel-1.05-1.src.rpm">src rpm</a>.
+<li>1.04 <a href="buildkernel-1.04.tar.gz">tar</a>, <a href="buildkernel-1.04-1.noarch.rpm">rpm</a>, <a href="buildkernel-1.04-1.src.rpm">src rpm</a>.
+<li>1.03 <a href="buildkernel-1.03.tar.gz">tar</a>, <a href="buildkernel-1.03-1.noarch.rpm">rpm</a>, <a href="buildkernel-1.03-1.src.rpm">src rpm</a>.
+<li>1.02 <a href="buildkernel-1.02.tar.gz">tar</a>, <a href="buildkernel-1.02-1.noarch.rpm">rpm</a>, <a href="buildkernel-1.02-1.src.rpm">src rpm</a>.
+<li>1.01 <a href="buildkernel-1.01.tar.gz">tar</a>, <a href="buildkernel-1.01-1.noarch.rpm">rpm</a>, <a href="buildkernel-1.01-1.src.rpm">src rpm</a>.
+<li>1.00 <a href="buildkernel-1.00.tar.gz">tar</a>, <a href="buildkernel-1.00-1.noarch.rpm">rpm</a>, <a href="buildkernel-1.00-1.src.rpm">src rpm</a>.
+<li>0.89 <a href="buildkernel-0.89.tar.gz">tar</a>, <a href="buildkernel-0.89-1.noarch.rpm">rpm</a>, <a href="buildkernel-0.89-1.src.rpm">src rpm</a>.
+<li>0.88 <a href="buildkernel-0.88.tar.gz">tar</a>, <a href="buildkernel-0.88-1.noarch.rpm">rpm</a>, <a href="buildkernel-0.88-1.src.rpm">src rpm</a>.
+<li>0.87 <a href="buildkernel-0.87.tar.gz">tar</a>, <a href="buildkernel-0.87-1.noarch.rpm">rpm</a>, <a href="buildkernel-0.87-1.src.rpm">src rpm</a>.
+<li>0.86 <a href="buildkernel-0.86.tar.gz">tar</a>, <a href="buildkernel-0.86-1.noarch.rpm">rpm</a>, <a href="buildkernel-0.86-1.src.rpm">src rpm</a>.
+<li>0.85 <a href="buildkernel-0.85.tar.gz">tar</a>, <a href="buildkernel-0.85-1.noarch.rpm">rpm</a>, <a href="buildkernel-0.85-1.src.rpm">src rpm</a>.
+<li>0.84 <a href="buildkernel-0.84.tar.gz">tar</a>, <a href="buildkernel-0.84-1.noarch.rpm">rpm</a>, <a href="buildkernel-0.84-1.src.rpm">src rpm</a>.
+<li>0.83 <a href="buildkernel-0.83.tar.gz">tar</a>
+<li>0.82 <a href="buildkernel-0.82.tar.gz">tar</a>
+<li>0.81 <a href="buildkernel-0.81.tar.gz">tar</a>
+<li>0.8 <a href="buildkernel-0.8.tar.gz">tar</a>
+
+</ul>
+
+<h1>Files</h1>
+
+<p>Here are the files from the package if you want to see them online.  In
+all honesty, you <i>could</i> just download the actual buildkernel script to 
+/usr/bin/buildkernel and run it.  However, it'll make much more sense 
+and be more useful to you if you at least skim some of the documentation.</p>
+
+<ul>
+<li><a href="Makefile">Makefile</a>
+<li><a href="QUICKSTART">QUICKSTART</a> How to get going quickly.
+<li><a href="bkrc">bkrc</a> The default settings file, optional.
+<li><a href="buildkernel">buildkernel</a> The main build script.  
+<li><a href="buildkernel.doc">buildkernel.doc</a> The manual.
+<li><a href="COPYING">COPYING</a> GNU Copyleft
+<li><a href="TURBOSTART-NEWESTSTABLE">TURBOSTART-NEWESTSTABLE</a> Cut and 
+paste the instructions in this file for the absolute easiest way to get going.
+<li><a href="buildkernel.lsm">buildkernel.lsm</a> The upcoming 
+Linux Software Map entry.
+<li><a href="sample.bklog">sample.bklog</a> A sample output log from a kernel build.
+<li>Al Tourlakes' Completely Unauthorized Introduction.  Al, 
+a new Buildkernel user, talks about the program and offers some pointers to other 
+first time users.  This text is now Section 1 of <a href="buildkernel.doc">buildkernel.doc</a>.
+</ul>
+
+<h1>Feedback</h1>
+
+<p>If you have suggestions or questions, please email me at
+<a href="mailto:wstearns@pobox.com">wstearns@pobox.com</a>.  I will be
+putting together a mailing list for buildkernel announcements as well. 
+Let me know if you'd like to be on that list.</p>
+
+<p>I'm especially interested in even brief success or failure reports.  
+If you include the build log I can fill in the table of software versions 
+with which buildkernel is compatible.  Feel free to send reports to the 
+above email address.</p>
+
+<h1>Thanks</h1>
+
+<p>The web site for this software is at the <a href="http://www.dhp.com">Data Haven
+Project</a>.  FTP space for the software has been graciously donated by 
+<a href="mailto:ewheeler@pobox.com">Erik Wheeler</a>, Tom Jiamachello, and Ross Carlson of 
+<a href="http://www.ontique.com">Ontique</a>, the <b>on</b>line an<b>tique</b> auction, and 
+<a href="http://www.collectoronline.com">Collector Online</a>, the premiere web 
+site for antiques and collectibles. Many thanks, guys!</p>
+<p>An additional web site has been donated by the guys at 
+<a href="http://www.netpedia.com"><b>Netpedia</b></a>.  They've offered free web 
+space to open source development projects.  They even offer a virtual host 
+name - This software can be found at 
+<a href="http://buildkernel.netpedia.net">buildkernel.netpedia.net</a>.</p>
+<p>To find out more about getting you <i>own</i> domain for an Open Source
+project, see <a href="http://www.netpedia.net">www.netpedia.net</a></p>
+
+<p>Packages from 0.88 on have been signed with my PGP key.  I include a 
+copy below.  Obviously, you should get the key from a trusted location, 
+i.e. <b>not</b> the same place where you got the package you wish to verify!</p>
+<pre>
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+Version: 2.6.2
+
+mQCNAzNZopMAAAEEAMI4oXwxJDPEwnpxTj6VFvnT8KwrPtCccZWkB/zzOA1yyW3k
+EuVKFXUH4kue0wkFx6tlwOibYUfq53D+BsZu6b2DTHX96FjMgtOH1wTnNherSl6x
+ponqbWh6S5KRLDkr0i06d0Pxt6myBhBiVHG8t5e8V9bhijQWhQEjNMvzIpKdAAUT
+tCdXaWxsaWFtIEwuIFN0ZWFybnMgPHdzdGVhcm5zQHBvYm94LmNvbT6JAJUCBRA1
+WK/z+TSzjE80FP0BAR4bBACwWUGtz3gbLpZksr5KU7yVDceIne3wDHxZGQVsuWiW
+kJpJTEsr9HQ0as2zhIMCqHXf+6QVuD4LmWFOxsHVpvUhUp90ES9ozWSa9+Wm1B5K
+mee84GZ7AOqrYWj37jYwI4/ec3aU0wBNCosr+UmYdB2NvUMsBqjyYzXg/9/KV7lc
+YYkAlQMFEDNZpNABIzTL8yKSnQEBkycD/j3+zMdOlwrOJiLkAFz4g3CoXA+pI3qK
+LhTCorFDhaBr5ks6Lv0YQ/XV8YumIH9HNXsyFsnNjst+gvxOb0C9QS+AdA+0IlAQ
+tuVORBv4mr6stVPgk6yiHYSYMkBwEFdBi3f++HswPo7+5buepeI5c6dq0JrVE5Pr
+ehds68GrH3gH
+=/07L
+-----END PGP PUBLIC KEY BLOCK-----
+</pre>
+
+<p><i>Best viewed with something that can show web pages... &lt;grin&gt;</i></p>
+
+</body>
+</html>
+

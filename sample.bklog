@@ -1,0 +1,2121 @@
+-----------------------------------------------------------------------
+Buildkernel Version 0.83
+Run on Sun Feb 8 20:50:45 EST 1998 on sparrow.websense.net.
+Command line is:
+/usr/bin/buildkernel --BKNUMBUILDS=1 --BKOPENFRESH=NO 2.1.85 3.0.0
+-----------------------------------------------------------------------
+---------- The following version information can be compared to the
+---------- minimum version requirements in
+---------- /usr/src/linux/Documentation/Changes, once the kernel source
+---------- has been opened, to make sure your system has up to date versions:
+----------
+---------- uname found at /bin/uname
+---------- Current kernel and platform information:
+---------- Linux sparrow.websense.net. 2.1.85 #3 Sat Feb 7 19:59:05 EST 1998 i486 unknown
+----------
+---------- rpm found at /bin/rpm
+---------- RPM version 2.4.12
+---------- RedHat Linux
+---------- redhat-release-5.0-1
+----------
+---------- lilo found at /sbin/lilo
+---------- LILO version 20
+----------
+---------- GCC found at /usr/bin/gcc
+---------- GCC version 2.7.2.3
+----------
+---------- make found at /usr/bin/make
+---------- GNU Make version 3.76.1, by Richard Stallman and Roland McGrath.
+----------
+---------- insmod found at /sbin/insmod
+---------- part of the modutils package
+---------- insmod version 2.1.55
+----------
+---------- ld found at /usr/bin/ld
+---------- part of the binutils package
+---------- GNU ld version 2.8.1 (with BFD linux-2.8.1.0.1)
+----------
+---------- libc found at /lib/libc.so.6
+---------- libc-2.0.6.so
+----------
+---------- ldd found at /usr/bin/ldd
+---------- Part of the ld.so dynamic library
+---------- ldd (GNU libc) 2.0.6
+----------
+---------- libc++ found at /usr/lib/libg++.so.2.7.2 /usr/lib/libg++.so.2.7.2.8
+---------- libg++.so.2.7.2.8 /usr/lib/libg++.so.2.7.2.8
+----------
+---------- ps found at /bin/ps
+---------- Part of the procps package
+---------- procps version 1.2.4
+----------
+---------- procinfo found at /usr/bin/procinfo
+---------- This is procinfo version 0.11 (1997-05-28)
+----------
+---------- mount found at /bin/mount
+---------- mount: mount-2.7f
+----------
+---------- hostname found at /bin/hostname
+---------- Part of the net-tools package
+---------- Linux NET-3 Base Utilities Source: net-tools 1.33 net-tools@lina.inka.de (Bernd Eckenfels) Kernelsource: 2.0.31 hostname 2.01 (1997-01-16)
+----------
+---------- expr found at /usr/bin/expr
+---------- Part of the sh-utils package
+---------- expr (GNU sh-utils) 1.16
+----------
+---------- automount found at /usr/sbin/automount
+---------- Part of the autofs package
+---------- Linux automount version 0.3.14
+----------
+---------- showmount found at /usr/sbin/showmount
+---------- Part of the NFS package
+---------- Universal NFS Server 2.2beta29
+----------
+---------- bash found at /bin/bash
+---------- GNU bash, version 1.14.7(1)
+----------
+-----------------------------------------------------------------------
+
+---------- Load.1: Loading system preferences.
+---------- /etc/bkrc preferences loaded
+---------- Load.2: Loading user preferences.
+---------- /root/.bkrc preferences loaded
+---------- Load.3: Load command line parameters
+---------- Load.4: Load version specific parameters
+---------- Not currently implemented...
+---------- Load.5: Load variables from last build of this version
+---------- Not currently implemented...
+---------- Load.6: Sanity checks on variables.
+---------- Not in X-windows.
+---------- Ncurses libraries installed, menuconfig chosen for kernel configuration
+---------- BKNUMBUILDS is in the legal range of 1 to 17
+---------- Load.7: Display current settings
+---------- -----------------------------
+BKAUTOGET=YES
+BKBUILDCOUNT=32
+BKBUILDTYPE=zImage
+BKCOPYTOFLOPPY=NO
+BKDEBUG=YES
+BKFREESPACE=0
+BKINTERACTIVE=YES
+BKKERNELTOBUILD=2.1.85
+BKLASTBUILT20=2.0.33
+BKLASTBUILT21=2.1.85
+BKLOAD=nice -n 10
+BKLOGFILE=/usr/src/linux/bklog
+BKMAKECLEANAFTER=NO
+BKMAKECLEANBEFORE=NO
+BKMAKETYPE=menuconfig
+BKNUMBUILDS=1
+BKOPENFRESH=NO
+BKORIGPARAMS=/usr/bin/buildkernel --BKNUMBUILDS=1 --BKOPENFRESH=NO 2.1.85 3.0.0
+BKPATCHESAPPLIED=NO
+BKPCMCIATOBUILD=3.0.0
+BKROOTDEVICE=/dev/hda3
+BKSCRIPTVER=0.83
+BKSHOWHELP=NO
+BKSHOWVER=NO
+BKSOURCEDIR=/usr/src/source/kernel/
+BKVERBOSE=YES
+BKVIDMODE=-2
+EDITOR=/bin/hack
+HOSTNAME=sparrow.websense.net.
+HOSTTYPE=i386
+USER=root
+---------- -----------------------------
+---------- Pausing a few seconds so you can double check run-time settings.
+---------- If you need more than ten seconds, press Ctrl-S now and then
+---------- press Ctrl-Q when you have looked them over.
+---------- OK, off we go!
+---------- No other buildkernel running on the system, good.
+
+
+
+-----------------------------------------------------------------------
+-- Create necessary directories and links. --
+-----------------------------------------------------------------------
+---------- Removing symbolic link /usr/include/asm
+---------- Removing symbolic link /usr/include/linux
+---------- Removing symbolic link /usr/include/scsi
+---------- Removing symbolic link /usr/src/linux
+---------- Re-creating /usr/include links
+---------- /usr/include/asm...
+---------- /usr/include/linux...
+---------- /usr/include/scsi...
+---------- Links created. /usr/src/linux gets created in a moment.
+
+
+
+-----------------------------------------------------------------------
+-- Check drive space --
+-----------------------------------------------------------------------
+---------- The filesystem containing /usr/src, excluding the space taken by
+---------- /usr/src/linux-2.1.85, has 49380 kilobytes free.
+---------- More than 45M free in /usr/src, probably OK.
+---------- This will install, patch, and compile linux 2.1.85
+
+
+
+-----------------------------------------------------------------------
+-- Check if we have source files, get them if we do not. --
+-----------------------------------------------------------------------
+---------- Current configuration chooses not to open a fresh kernel.
+---------- Creating symlink /usr/src/linux
+
+
+
+-----------------------------------------------------------------------
+-- Removing code for other architectures --
+-----------------------------------------------------------------------
+---------- Keeping i386
+
+
+
+-----------------------------------------------------------------------
+-- Setting kernel configuration --
+-----------------------------------------------------------------------
+---------- Makefile has a reference to SMP=
+---------- This machine has a single processor. We will set the
+---------- Makefile to build a uniprocessor kernel.
+---------- You can change this in a moment if you like.
+---------- About to let you manually set .config options
+---------- When done, save changes and exit.
+---------- NOTE - If you do not have any changes to make,
+---------- simply save and exit.
+---------- Please press enter when ready to edit Makefile.
+---------- Saving the kernel Makefile to the log...
+VERSION = 2
+PATCHLEVEL = 1
+SUBLEVEL = 85
+
+ARCH := $(shell uname -m | sed -e s/i.86/i386/ -e s/sun4u/sparc64/)
+
+#
+# For SMP kernels, set this. We don't want to have this in the config file
+# because it makes re-config very ugly and too many fundamental files depend
+# on "CONFIG_SMP"
+#
+# NOTE! SMP is experimental. See the file Documentation/SMP.txt
+#
+# SMP = 1
+#
+# SMP profiling options
+# SMP_PROF = 1
+
+.EXPORT_ALL_VARIABLES:
+
+CONFIG_SHELL := $(shell if [ -x "$$BASH" ]; then echo $$BASH; \
+	  else if [ -x /bin/bash ]; then echo /bin/bash; \
+	  else echo sh; fi ; fi)
+TOPDIR	:= $(shell if [ "$$PWD" != "" ]; then echo $$PWD; else pwd; fi)
+
+HPATH   	= $(TOPDIR)/include
+FINDHPATH	= $(HPATH)/asm $(HPATH)/linux $(HPATH)/scsi $(HPATH)/net
+
+HOSTCC  	=gcc
+HOSTCFLAGS	=-O2 -fomit-frame-pointer
+
+CROSS_COMPILE 	=
+
+AS	=$(CROSS_COMPILE)as
+LD	=$(CROSS_COMPILE)ld
+CC	=$(CROSS_COMPILE)gcc -D__KERNEL__ -I$(HPATH)
+CPP	=$(CC) -E
+AR	=$(CROSS_COMPILE)ar
+NM	=$(CROSS_COMPILE)nm
+STRIP	=$(CROSS_COMPILE)strip
+MAKE	=make
+GENKSYMS=/sbin/genksyms
+
+all:	do-it-all
+
+#
+# Make "config" the default target if there is no configuration file or
+# "depend" the target if there is no top-level dependency information.
+#
+ifeq (.config,$(wildcard .config))
+include .config
+ifeq (.depend,$(wildcard .depend))
+include .depend
+do-it-all:	Version vmlinux
+else
+CONFIGURATION = depend
+do-it-all:	depend
+endif
+else
+CONFIGURATION = config
+do-it-all:	config
+endif
+
+#
+# ROOT_DEV specifies the default root-device when making the image.
+# This can be either FLOPPY, CURRENT, /dev/xxxx or empty, in which case
+# the default of FLOPPY is used by 'build'.
+#
+
+ROOT_DEV = CURRENT
+
+#
+# INSTALL_PATH specifies where to place the updated kernel and system map
+# images.  Uncomment if you want to place them anywhere other than root.
+
+#INSTALL_PATH=/boot
+
+#
+# If you want to preset the SVGA mode, uncomment the next line and
+# set SVGA_MODE to whatever number you want.
+# Set it to -DSVGA_MODE=NORMAL_VGA if you just want the EGA/VGA mode.
+# The number is the same as you would ordinarily press at bootup.
+#
+
+SVGA_MODE=	-DSVGA_MODE=NORMAL_VGA
+
+#
+# standard CFLAGS
+#
+
+CFLAGS = -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer
+
+ifdef CONFIG_CPP
+CFLAGS := $(CFLAGS) -x c++
+endif
+
+ifdef SMP
+CFLAGS += -D__SMP__
+AFLAGS += -D__SMP__
+
+ifdef SMP_PROF
+CFLAGS += -D__SMP_PROF__
+AFLAGS += -D__SMP_PROF__
+endif
+endif
+
+#
+# if you want the ram-disk device, define this to be the
+# size in blocks.
+#
+
+#RAMDISK = -DRAMDISK=512
+
+# Include the make variables (CC, etc...)
+#
+
+CORE_FILES	=kernel/kernel.o mm/mm.o fs/fs.o ipc/ipc.o
+FILESYSTEMS	=fs/filesystems.a
+NETWORKS	=net/network.a
+DRIVERS		=drivers/block/block.a \
+		 drivers/char/char.a \
+	         drivers/misc/misc.a
+LIBS		=$(TOPDIR)/lib/lib.a
+SUBDIRS		=kernel drivers mm fs net ipc lib
+
+ifeq ($(CONFIG_ISDN),y)
+DRIVERS := $(DRIVERS) drivers/isdn/isdn.a
+endif
+
+DRIVERS := $(DRIVERS) drivers/net/net.a
+
+ifeq ($(CONFIG_SCSI),y)
+DRIVERS := $(DRIVERS) drivers/scsi/scsi.a
+endif
+
+ifneq ($(CONFIG_CD_NO_IDESCSI)$(CONFIG_BLK_DEV_IDECD)$(CONFIG_BLK_DEV_SR),)
+DRIVERS := $(DRIVERS) drivers/cdrom/cdrom.a
+endif
+
+ifeq ($(CONFIG_SOUND),y)
+DRIVERS := $(DRIVERS) drivers/sound/sound.a
+endif
+
+ifdef CONFIG_PCI
+DRIVERS := $(DRIVERS) drivers/pci/pci.a
+endif
+
+ifdef CONFIG_SBUS
+DRIVERS := $(DRIVERS) drivers/sbus/sbus.a
+endif
+
+ifdef CONFIG_PPC
+DRIVERS := $(DRIVERS) drivers/macintosh/macintosh.a
+endif
+
+ifdef CONFIG_PNP
+DRIVERS := $(DRIVERS) drivers/pnp/pnp.a
+endif
+
+ifeq ($(CONFIG_PARIDE),y)
+DRIVERS := $(DRIVERS) drivers/block/paride/paride.a
+endif
+
+ifdef CONFIG_HAMRADIO
+DRIVERS := $(DRIVERS) drivers/net/hamradio/hamradio.a
+endif
+
+include arch/$(ARCH)/Makefile
+
+ifdef SMP
+
+.S.s:
+	$(CC) -D__ASSEMBLY__ $(AFLAGS) -traditional -E -o $*.s $<
+.S.o:
+	$(CC) -D__ASSEMBLY__ $(AFLAGS) -traditional -c -o $*.o $<
+
+else
+
+.S.s:
+	$(CC) -D__ASSEMBLY__ -traditional -E -o $*.s $<
+.S.o:
+	$(CC) -D__ASSEMBLY__ -traditional -c -o $*.o $<
+
+endif
+
+Version: dummy
+	@rm -f include/linux/compile.h
+
+boot: vmlinux
+	@$(MAKE) -C arch/$(ARCH)/boot
+
+vmlinux: $(CONFIGURATION) init/main.o init/version.o linuxsubdirs
+	$(LD) $(LINKFLAGS) $(HEAD) init/main.o init/version.o \
+		$(CORE_FILES) \
+		$(FILESYSTEMS) \
+		$(NETWORKS) \
+		$(DRIVERS) \
+		$(LIBS) \
+		-o vmlinux
+	$(NM) vmlinux | grep -v '\(compiled\)\|\(\.o$$\)\|\( [aU] \)\|\(\.\.ng$$\)\|\(LASH[RL]DI\)' | sort > System.map
+
+symlinks:
+	rm -f include/asm
+	( cd include ; ln -sf asm-$(ARCH) asm)
+	@if [ ! -d modules ]; then \
+		mkdir modules; \
+	fi
+	@if [ ! -d include/linux/modules ]; then \
+		mkdir include/linux/modules; \
+	fi
+
+oldconfig: symlinks scripts/split-include
+	$(CONFIG_SHELL) scripts/Configure -d arch/$(ARCH)/config.in
+	if [ -r include/linux/autoconf.h ]; then \
+	    scripts/split-include include/linux/autoconf.h include/config; \
+	fi
+
+xconfig: symlinks scripts/split-include
+	$(MAKE) -C scripts kconfig.tk
+	wish -f scripts/kconfig.tk
+	if [ -r include/linux/autoconf.h ]; then \
+	    scripts/split-include include/linux/autoconf.h include/config; \
+	fi
+
+menuconfig: include/linux/version.h symlinks scripts/split-include
+	$(MAKE) -C scripts/lxdialog all
+	$(CONFIG_SHELL) scripts/Menuconfig arch/$(ARCH)/config.in
+	if [ -r include/linux/autoconf.h ]; then \
+	    scripts/split-include include/linux/autoconf.h include/config; \
+	fi
+
+config: symlinks scripts/split-include
+	$(CONFIG_SHELL) scripts/Configure arch/$(ARCH)/config.in
+	if [ -r include/linux/autoconf.h ]; then \
+	    scripts/split-include include/linux/autoconf.h include/config; \
+	fi
+
+linuxsubdirs: dummy
+	set -e; for i in $(SUBDIRS); do $(MAKE) -C $$i; done
+
+$(TOPDIR)/include/linux/version.h: include/linux/version.h
+$(TOPDIR)/include/linux/compile.h: include/linux/compile.h
+
+newversion:
+	@if [ ! -f .version ]; then \
+		echo 1 > .version; \
+	else \
+		expr 0`cat .version` + 1 > .version; \
+	fi
+
+include/linux/compile.h: $(CONFIGURATION) include/linux/version.h newversion
+	@if [ -f .name ]; then \
+	   echo \#define UTS_VERSION \"\#`cat .version`-`cat .name` `date`\"; \
+	 else \
+	   echo \#define UTS_VERSION \"\#`cat .version` `date`\";  \
+	 fi >> .ver
+	@echo \#define LINUX_COMPILE_TIME \"`date +%T`\" >> .ver
+	@echo \#define LINUX_COMPILE_BY \"`whoami`\" >> .ver
+	@echo \#define LINUX_COMPILE_HOST \"`hostname`\" >> .ver
+	@if [ -x /bin/dnsdomainname ]; then \
+	   echo \#define LINUX_COMPILE_DOMAIN \"`dnsdomainname`\"; \
+	 elif [ -x /bin/domainname ]; then \
+	   echo \#define LINUX_COMPILE_DOMAIN \"`domainname`\"; \
+	 else \
+	   echo \#define LINUX_COMPILE_DOMAIN ; \
+	 fi >> .ver
+	@echo \#define LINUX_COMPILER \"`$(CC) -v 2>&1 | tail -1`\" >> .ver
+	@mv -f .ver $@
+
+include/linux/version.h: ./Makefile
+	@echo \#define UTS_RELEASE \"$(VERSION).$(PATCHLEVEL).$(SUBLEVEL)\" > .ver
+	@echo \#define LINUX_VERSION_CODE `expr $(VERSION) \\* 65536 + $(PATCHLEVEL) \\* 256 + $(SUBLEVEL)` >> .ver
+	@mv -f .ver $@
+
+init/version.o: init/version.c include/linux/compile.h
+	$(CC) $(CFLAGS) -DUTS_MACHINE='"$(ARCH)"' -c -o init/version.o init/version.c
+
+init/main.o: init/main.c
+	$(CC) $(CFLAGS) $(PROFILING) -c -o $*.o $<
+
+fs: dummy
+	$(MAKE) linuxsubdirs SUBDIRS=fs
+
+lib: dummy
+	$(MAKE) linuxsubdirs SUBDIRS=lib
+
+mm: dummy
+	$(MAKE) linuxsubdirs SUBDIRS=mm
+
+ipc: dummy
+	$(MAKE) linuxsubdirs SUBDIRS=ipc
+
+kernel: dummy
+	$(MAKE) linuxsubdirs SUBDIRS=kernel
+
+drivers: dummy
+	$(MAKE) linuxsubdirs SUBDIRS=drivers
+
+net: dummy
+	$(MAKE) linuxsubdirs SUBDIRS=net
+
+MODFLAGS = -DMODULE
+ifdef CONFIG_MODULES
+ifdef CONFIG_MODVERSIONS
+MODFLAGS += -DMODVERSIONS -include $(HPATH)/linux/modversions.h
+endif
+
+modules: include/linux/version.h
+	@set -e; \
+	for i in $(SUBDIRS); \
+	do $(MAKE) -C $$i CFLAGS="$(CFLAGS) $(MODFLAGS)" MAKING_MODULES=1 modules; \
+	done
+
+modules_install:
+	@( \
+	MODLIB=/lib/modules/$(VERSION).$(PATCHLEVEL).$(SUBLEVEL); \
+	cd modules; \
+	MODULES=""; \
+	inst_mod() { These="`cat $$1`"; MODULES="$$MODULES $$These"; \
+		mkdir -p $$MODLIB/$$2; cp -p $$These $$MODLIB/$$2; \
+		echo Installing modules under $$MODLIB/$$2; \
+	}; \
+	\
+	if [ -f BLOCK_MODULES ]; then inst_mod BLOCK_MODULES block; fi; \
+	if [ -f NET_MODULES   ]; then inst_mod NET_MODULES   net;   fi; \
+	if [ -f IPV4_MODULES  ]; then inst_mod IPV4_MODULES  ipv4;  fi; \
+	if [ -f IPV6_MODULES  ]; then inst_mod IPV6_MODULES  ipv6;  fi; \
+	if [ -f SCSI_MODULES  ]; then inst_mod SCSI_MODULES  scsi;  fi; \
+	if [ -f FS_MODULES    ]; then inst_mod FS_MODULES    fs;    fi; \
+	if [ -f NLS_MODULES   ]; then inst_mod NLS_MODULES   fs;    fi; \
+	if [ -f CDROM_MODULES ]; then inst_mod CDROM_MODULES cdrom; fi; \
+	if [ -f HAM_MODULES   ]; then inst_mod HAM_MODULES   net;   fi; \
+	\
+	ls *.o > .allmods; \
+	echo $$MODULES | tr ' ' '\n' | sort | comm -23 .allmods - > .misc; \
+	if [ -s .misc ]; then inst_mod .misc misc; fi; \
+	rm -f .misc .allmods; \
+	)
+
+# modules disabled....
+
+else
+modules modules_install: dummy
+	@echo
+	@echo "The present kernel configuration has modules disabled."
+	@echo "Type 'make config' and enable loadable module support."
+	@echo "Then build a kernel with module support enabled."
+	@echo
+	@exit 1
+endif
+
+clean:	archclean
+	rm -f kernel/ksyms.lst include/linux/compile.h
+	rm -f core `find . -name '*.[oas]' ! -regex '.*lxdialog/.*' -print`
+	rm -f core `find . -type f -name 'core' -print`
+	rm -f core `find . -name '.*.flags' -print`
+	rm -f vmlinux System.map
+	rm -f .tmp*
+	rm -f drivers/char/consolemap_deftbl.c drivers/char/conmakehash
+	rm -f drivers/sound/bin2hex drivers/sound/hex2hex
+	if [ -d modules ]; then \
+		rm -f core `find modules/ -type f -print`; \
+	fi
+	rm -f submenu*
+
+mrproper: clean
+	rm -f include/linux/autoconf.h include/linux/version.h
+	rm -f drivers/net/hamradio/soundmodem/sm_tbl_{afsk1200,afsk2666,fsk9600}.h
+	rm -f drivers/net/hamradio/soundmodem/sm_tbl_{hapn4800,psk4800}.h
+	rm -f drivers/net/hamradio/soundmodem/sm_tbl_{afsk2400_7,afsk2400_8}.h
+	rm -f drivers/net/hamradio/soundmodem/gentbl
+	rm -f drivers/char/hfmodem/gentbl drivers/char/hfmodem/tables.h
+	rm -f drivers/sound/*_boot.h drivers/sound/.*.boot
+	rm -f .version .config* config.in config.old
+	rm -f scripts/tkparse scripts/kconfig.tk scripts/kconfig.tmp
+	rm -f scripts/lxdialog/*.o scripts/lxdialog/lxdialog
+	rm -f .menuconfig.log
+	rm -f include/asm
+	rm -rf include/config
+	rm -f .depend `find . -name .depend -print`
+	rm -f core `find . -size 0 -print`
+	rm -f .hdepend scripts/mkdep scripts/split-include
+	rm -f $(TOPDIR)/include/linux/modversions.h
+	rm -rf $(TOPDIR)/include/linux/modules
+	rm -rf modules
+
+distclean: mrproper
+	rm -f core `find . \( -name '*.orig' -o -name '*.rej' -o -name '*~' \
+                -o -name '*.bak' -o -name '#*#' -o -name '.*.orig' \
+                -o -name '.*.rej' -o -name '.SUMS' -o -size 0 \) -print` TAGS
+
+backup: mrproper
+	cd .. && tar cf - linux/ | gzip -9 > backup.gz
+	sync
+
+sums:
+	find . -type f -print | sort | xargs sum > .SUMS
+
+dep-files: scripts/mkdep archdep include/linux/version.h
+	scripts/mkdep init/*.c > .depend
+	scripts/mkdep `find $(FINDHPATH) -follow -name \*.h ! -name modversions.h -print` > .hdepend
+	set -e; for i in $(SUBDIRS); do $(MAKE) -C $$i fastdep; done
+
+MODVERFILE :=
+
+ifdef CONFIG_MODVERSIONS
+MODVERFILE := $(TOPDIR)/include/linux/modversions.h
+endif
+
+depend dep: dep-files $(MODVERFILE)
+
+checkconfig:
+	perl -w scripts/checkconfig.pl `find $(FINDHPATH) $(SUBDIRS) -name '*.[hcS]' -print | sort`
+
+ifdef CONFIGURATION
+..$(CONFIGURATION):
+	@echo
+	@echo "You have a bad or nonexistent" .$(CONFIGURATION) ": running 'make" $(CONFIGURATION)"'"
+	@echo
+	$(MAKE) $(CONFIGURATION)
+	@echo
+	@echo "Successful. Try re-making (ignore the error that follows)"
+	@echo
+	exit 1
+
+#dummy: ..$(CONFIGURATION)
+dummy:
+
+else
+
+dummy:
+
+endif
+
+include Rules.make
+
+#
+# This generates dependencies for the .h files.
+#
+
+scripts/mkdep: scripts/mkdep.c
+	$(HOSTCC) $(HOSTCFLAGS) -o scripts/mkdep scripts/mkdep.c
+
+scripts/split-include: scripts/split-include.c
+	$(HOSTCC) $(HOSTCFLAGS) -o scripts/split-include scripts/split-include.c
+---------- Saving the kernel configuration to the log...
+#
+# Automatically generated by make menuconfig: don't edit
+#
+
+#
+# Code maturity level options
+#
+CONFIG_EXPERIMENTAL=y
+
+#
+# Processor type and features
+#
+# CONFIG_M386 is not set
+CONFIG_M486=y
+# CONFIG_M586 is not set
+# CONFIG_M686 is not set
+CONFIG_MATH_EMULATION=y
+
+#
+# Loadable module support
+#
+CONFIG_MODULES=y
+CONFIG_MODVERSIONS=y
+CONFIG_KERNELD=y
+
+#
+# General setup
+#
+CONFIG_NET=y
+# CONFIG_PCI is not set
+# CONFIG_MCA is not set
+CONFIG_SYSVIPC=y
+# CONFIG_BSD_PROCESS_ACCT is not set
+CONFIG_SYSCTL=y
+CONFIG_BINFMT_AOUT=m
+CONFIG_BINFMT_ELF=y
+CONFIG_BINFMT_MISC=m
+# CONFIG_BINFMT_JAVA is not set
+CONFIG_VIDEO_SELECT=y
+CONFIG_PARPORT=m
+CONFIG_PARPORT_PC=m
+# CONFIG_PARPORT_OTHER is not set
+
+#
+# Plug and Play support
+#
+CONFIG_PNP=y
+CONFIG_PNP_PARPORT=m
+
+#
+# Floppy, IDE, and other block devices
+#
+CONFIG_BLK_DEV_FD=m
+CONFIG_BLK_DEV_IDE=y
+# CONFIG_BLK_DEV_HD_IDE is not set
+CONFIG_BLK_DEV_IDEDISK=y
+# CONFIG_BLK_DEV_IDECD is not set
+# CONFIG_BLK_DEV_IDETAPE is not set
+# CONFIG_BLK_DEV_IDEFLOPPY is not set
+# CONFIG_BLK_DEV_IDESCSI is not set
+# CONFIG_BLK_DEV_CMD640 is not set
+# CONFIG_IDE_CHIPSETS is not set
+CONFIG_BLK_DEV_LOOP=m
+CONFIG_BLK_DEV_MD=y
+CONFIG_MD_LINEAR=m
+CONFIG_MD_STRIPED=m
+CONFIG_MD_MIRRORING=m
+CONFIG_MD_RAID5=m
+CONFIG_BLK_DEV_RAM=y
+CONFIG_BLK_DEV_INITRD=y
+# CONFIG_BLK_DEV_XD is not set
+CONFIG_PARIDE_PARPORT=m
+CONFIG_PARIDE=m
+CONFIG_PARIDE_PD=m
+# CONFIG_PARIDE_PCD is not set
+# CONFIG_PARIDE_PF is not set
+# CONFIG_PARIDE_PT is not set
+# CONFIG_PARIDE_ATEN is not set
+# CONFIG_PARIDE_BPCK is not set
+# CONFIG_PARIDE_COMM is not set
+# CONFIG_PARIDE_DSTR is not set
+CONFIG_PARIDE_EPAT=m
+# CONFIG_PARIDE_EPIA is not set
+# CONFIG_PARIDE_FRPW is not set
+# CONFIG_PARIDE_KBIC is not set
+# CONFIG_PARIDE_ON20 is not set
+# CONFIG_PARIDE_ON26 is not set
+# CONFIG_BLK_DEV_HD is not set
+
+#
+# Networking options
+#
+CONFIG_PACKET=y
+CONFIG_NETLINK=y
+CONFIG_RTNETLINK=y
+# CONFIG_NETLINK_DEV is not set
+CONFIG_FIREWALL=y
+CONFIG_NET_ALIAS=y
+# CONFIG_FILTER is not set
+CONFIG_UNIX=y
+CONFIG_INET=y
+CONFIG_IP_MULTICAST=y
+CONFIG_IP_ADVANCED_ROUTER=y
+CONFIG_RTNETLINK=y
+CONFIG_NETLINK=y
+# CONFIG_IP_MULTIPLE_TABLES is not set
+CONFIG_IP_ROUTE_MULTIPATH=y
+# CONFIG_IP_ROUTE_TOS is not set
+# CONFIG_IP_ROUTE_VERBOSE is not set
+# CONFIG_IP_ROUTE_LARGE_TABLES is not set
+# CONFIG_IP_PNP is not set
+CONFIG_IP_FIREWALL=y
+# CONFIG_IP_FIREWALL_NETLINK is not set
+CONFIG_IP_FIREWALL_VERBOSE=y
+CONFIG_IP_TRANSPARENT_PROXY=y
+CONFIG_IP_ALWAYS_DEFRAG=y
+CONFIG_IP_ACCT=y
+CONFIG_IP_MASQUERADE=y
+CONFIG_IP_MASQUERADE_ICMP=y
+CONFIG_IP_MASQUERADE_IPAUTOFW=m
+CONFIG_IP_MASQUERADE_IPPORTFW=m
+# CONFIG_IP_ROUTER is not set
+CONFIG_NET_IPIP=m
+# CONFIG_NET_IPGRE is not set
+# CONFIG_IP_MROUTE is not set
+CONFIG_IP_ALIAS=y
+# CONFIG_ARPD is not set
+CONFIG_SYN_COOKIES=y
+CONFIG_INET_RARP=m
+CONFIG_IP_NOSR=y
+CONFIG_SKB_LARGE=y
+CONFIG_IPV6=m
+# CONFIG_IPV6_EUI64 is not set
+CONFIG_IPX=m
+# CONFIG_IPX_INTERN is not set
+# CONFIG_ATALK is not set
+# CONFIG_X25 is not set
+# CONFIG_LAPB is not set
+# CONFIG_BRIDGE is not set
+# CONFIG_LLC is not set
+# CONFIG_WAN_ROUTER is not set
+# CONFIG_NET_FASTROUTE is not set
+# CONFIG_NET_HW_FLOWCONTROL is not set
+# CONFIG_CPU_IS_SLOW is not set
+CONFIG_NET_SCHED=y
+CONFIG_NET_SCH_CBQ=m
+CONFIG_NET_SCH_CSZ=m
+CONFIG_NET_SCH_RED=m
+CONFIG_NET_SCH_SFQ=m
+CONFIG_NET_SCH_TBF=m
+CONFIG_NET_SCH_PFIFO=m
+CONFIG_NET_SCH_PRIO=m
+# CONFIG_NET_PROFILE is not set
+
+#
+# SCSI support
+#
+CONFIG_SCSI=m
+CONFIG_BLK_DEV_SD=m
+# CONFIG_CHR_DEV_ST is not set
+CONFIG_BLK_DEV_SR=m
+CONFIG_BLK_DEV_SR_VENDOR=y
+# CONFIG_CHR_DEV_SG is not set
+# CONFIG_SCSI_MULTI_LUN is not set
+CONFIG_SCSI_CONSTANTS=y
+# CONFIG_SCSI_LOGGING is not set
+
+#
+# SCSI low-level drivers
+#
+# CONFIG_SCSI_7000FASST is not set
+# CONFIG_SCSI_AHA152X is not set
+# CONFIG_SCSI_AHA1542 is not set
+# CONFIG_SCSI_AHA1740 is not set
+# CONFIG_SCSI_AIC7XXX is not set
+# CONFIG_SCSI_ADVANSYS is not set
+# CONFIG_SCSI_IN2000 is not set
+# CONFIG_SCSI_AM53C974 is not set
+# CONFIG_SCSI_BUSLOGIC is not set
+# CONFIG_SCSI_DTC3280 is not set
+# CONFIG_SCSI_EATA_DMA is not set
+# CONFIG_SCSI_EATA_PIO is not set
+# CONFIG_SCSI_EATA is not set
+# CONFIG_SCSI_FUTURE_DOMAIN is not set
+# CONFIG_SCSI_GDTH is not set
+# CONFIG_SCSI_GENERIC_NCR5380 is not set
+# CONFIG_SCSI_NCR53C406A is not set
+# CONFIG_SCSI_PPA is not set
+# CONFIG_SCSI_PAS16 is not set
+# CONFIG_SCSI_PCI2000 is not set
+# CONFIG_SCSI_PCI2220I is not set
+# CONFIG_SCSI_PSI240I is not set
+# CONFIG_SCSI_QLOGIC_FAS is not set
+# CONFIG_SCSI_SEAGATE is not set
+# CONFIG_SCSI_T128 is not set
+# CONFIG_SCSI_U14_34F is not set
+# CONFIG_SCSI_ULTRASTOR is not set
+
+#
+# Network device support
+#
+CONFIG_NETDEVICES=y
+# CONFIG_ARCNET is not set
+CONFIG_DUMMY=m
+CONFIG_EQUALIZER=m
+CONFIG_NET_ETHERNET=y
+# CONFIG_NET_VENDOR_3COM is not set
+# CONFIG_LANCE is not set
+# CONFIG_NET_VENDOR_SMC is not set
+# CONFIG_NET_VENDOR_RACAL is not set
+CONFIG_NET_ISA=y
+# CONFIG_AT1700 is not set
+# CONFIG_E2100 is not set
+# CONFIG_DEPCA is not set
+# CONFIG_EWRK3 is not set
+# CONFIG_EEXPRESS is not set
+# CONFIG_EEXPRESS_PRO is not set
+# CONFIG_FMV18X is not set
+# CONFIG_HPLAN_PLUS is not set
+# CONFIG_HPLAN is not set
+# CONFIG_HP100 is not set
+# CONFIG_ETH16I is not set
+# CONFIG_NE2000 is not set
+# CONFIG_SEEQ8005 is not set
+# CONFIG_SK_G16 is not set
+# CONFIG_NET_EISA is not set
+# CONFIG_NET_POCKET is not set
+# CONFIG_FDDI is not set
+# CONFIG_DLCI is not set
+# CONFIG_PLIP is not set
+CONFIG_PPP=m
+CONFIG_SLIP=m
+CONFIG_SLIP_COMPRESSED=y
+CONFIG_SLIP_SMART=y
+# CONFIG_SLIP_MODE_SLIP6 is not set
+# CONFIG_NET_RADIO is not set
+CONFIG_TR=y
+# CONFIG_IBMTR is not set
+# CONFIG_SHAPER is not set
+
+#
+# Amateur Radio support
+#
+# CONFIG_HAMRADIO is not set
+
+#
+# ISDN subsystem
+#
+# CONFIG_ISDN is not set
+
+#
+# CD-ROM drivers (not for SCSI or IDE/ATAPI drives)
+#
+# CONFIG_CD_NO_IDESCSI is not set
+CONFIG_CDROM=m
+
+#
+# Filesystems
+#
+CONFIG_QUOTA=y
+CONFIG_MINIX_FS=m
+CONFIG_EXT2_FS=y
+CONFIG_ISO9660_FS=m
+CONFIG_JOLIET=y
+CONFIG_FAT_FS=m
+CONFIG_MSDOS_FS=m
+# CONFIG_UMSDOS_FS is not set
+CONFIG_VFAT_FS=m
+CONFIG_PROC_FS=y
+CONFIG_NFS_FS=m
+CONFIG_NFSD=m
+CONFIG_SUNRPC=m
+CONFIG_LOCKD=m
+CONFIG_CODA_FS=m
+CONFIG_SMB_FS=m
+CONFIG_SMB_WIN95=y
+CONFIG_NCP_FS=m
+# CONFIG_HPFS_FS is not set
+CONFIG_NTFS_FS=m
+# CONFIG_NTFS_RW is not set
+# CONFIG_SYSV_FS is not set
+# CONFIG_AFFS_FS is not set
+# CONFIG_HFS_FS is not set
+# CONFIG_ROMFS_FS is not set
+CONFIG_AUTOFS_FS=m
+# CONFIG_UFS_FS is not set
+# CONFIG_ADFS_FS is not set
+# CONFIG_MAC_PARTITION is not set
+CONFIG_NLS=y
+
+#
+# Native Language Support
+#
+CONFIG_NLS_CODEPAGE_437=y
+# CONFIG_NLS_CODEPAGE_737 is not set
+# CONFIG_NLS_CODEPAGE_775 is not set
+# CONFIG_NLS_CODEPAGE_850 is not set
+# CONFIG_NLS_CODEPAGE_852 is not set
+# CONFIG_NLS_CODEPAGE_855 is not set
+# CONFIG_NLS_CODEPAGE_857 is not set
+# CONFIG_NLS_CODEPAGE_860 is not set
+# CONFIG_NLS_CODEPAGE_861 is not set
+# CONFIG_NLS_CODEPAGE_862 is not set
+# CONFIG_NLS_CODEPAGE_863 is not set
+# CONFIG_NLS_CODEPAGE_864 is not set
+# CONFIG_NLS_CODEPAGE_865 is not set
+# CONFIG_NLS_CODEPAGE_866 is not set
+# CONFIG_NLS_CODEPAGE_869 is not set
+# CONFIG_NLS_CODEPAGE_874 is not set
+CONFIG_NLS_ISO8859_1=y
+# CONFIG_NLS_ISO8859_2 is not set
+# CONFIG_NLS_ISO8859_3 is not set
+# CONFIG_NLS_ISO8859_4 is not set
+# CONFIG_NLS_ISO8859_5 is not set
+# CONFIG_NLS_ISO8859_6 is not set
+# CONFIG_NLS_ISO8859_7 is not set
+# CONFIG_NLS_ISO8859_8 is not set
+# CONFIG_NLS_ISO8859_9 is not set
+# CONFIG_NLS_KOI8_R is not set
+
+#
+# Character devices
+#
+CONFIG_VT=y
+CONFIG_VT_CONSOLE=y
+CONFIG_SERIAL=y
+CONFIG_SERIAL_CONSOLE=y
+# CONFIG_SERIAL_EXTENDED is not set
+# CONFIG_SERIAL_NONSTANDARD is not set
+CONFIG_PRINTER=m
+CONFIG_PRINTER_READBACK=y
+CONFIG_MOUSE=y
+# CONFIG_ATIXL_BUSMOUSE is not set
+# CONFIG_BUSMOUSE is not set
+# CONFIG_MS_BUSMOUSE is not set
+CONFIG_PSMOUSE=m
+# CONFIG_82C710_MOUSE is not set
+# CONFIG_PC110_PAD is not set
+# CONFIG_UMISC is not set
+# CONFIG_QIC02_TAPE is not set
+CONFIG_APM=y
+# CONFIG_APM_IGNORE_USER_SUSPEND is not set
+CONFIG_APM_DO_ENABLE=y
+CONFIG_APM_CPU_IDLE=y
+# CONFIG_APM_DISPLAY_BLANK is not set
+CONFIG_APM_POWER_OFF=y
+# CONFIG_WATCHDOG is not set
+CONFIG_RTC=y
+# CONFIG_VIDEO_DEV is not set
+# CONFIG_NVRAM is not set
+# CONFIG_JOYSTICK is not set
+# CONFIG_MISC_RADIO is not set
+
+#
+# Ftape, the floppy tape device driver
+#
+# CONFIG_FTAPE is not set
+
+#
+# Sound
+#
+# CONFIG_SOUND is not set
+
+#
+# Kernel hacking
+#
+# CONFIG_PROFILE is not set
+CONFIG_MAGIC_SYSRQ=y
+CONFIG_VGA_CONSOLE=y
+----------
+
+
+
+-----------------------------------------------------------------------
+-- Main kernel build. --
+-----------------------------------------------------------------------
+XXXXXXXXXX !!!!
+XXXXXXXXXX As a test, this script will not be making dependencies in an attempt to
+XXXXXXXXXX see if the main build process makes them on demand. Please let
+XXXXXXXXXX the author, Bill Stearns, wstearns@pobox.com, know if you encounter
+XXXXXXXXXX any problems with this approach. Thanks
+XXXXXXXXXX !!!!
+---------- Current configuration chooses not to make clean, no problem.
+---------- Compiling actual kernel
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DUTS_MACHINE='"i386"' -c -o init/version.o init/version.c
+set -e; for i in kernel drivers mm fs net ipc lib arch/i386/kernel arch/i386/mm arch/i386/lib arch/i386/math-emu; do make -j 1 -C $i; done
+make[1]: Entering directory `/usr/src/linux-2.1.85/kernel'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/kernel'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ signal.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/signal.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/signal.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/signal.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ ksyms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/ksyms.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/ksyms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/ksyms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c signal.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c ksyms.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o fork.o fork.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o exec_domain.o exec_domain.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o module.o module.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o exit.o exit.c
+rm -f kernel.o
+ld -m elf_i386  -r -o kernel.o signal.o ksyms.o sched.o dma.o fork.o exec_domain.o panic.o printk.o sys.o module.o exit.o itimer.o info.o time.o softirq.o resource.o sysctl.o acct.o
+make[2]: Leaving directory `/usr/src/linux-2.1.85/kernel'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/kernel'
+make[1]: Entering directory `/usr/src/linux-2.1.85/drivers'
+set -e; for i in block char net misc  pnp cdrom; do make -j 1 -C $i; done
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/block'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/block'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ ide.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/ide.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/ide.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/ide.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ md.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/md.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/md.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/md.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c ide.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c md.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o rd.o rd.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o ide-probe.o ide-probe.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o ide-disk.o ide-disk.c
+rm -f block.a
+ar  rcs block.a  ide.o md.o ll_rw_blk.o genhd.o rd.o ide-proc.o ide-probe.o ide-disk.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/block'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/block'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/char'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/char'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ selection.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/selection.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/selection.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/selection.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ serial.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/serial.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/serial.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/serial.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ apm_bios.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/apm_bios.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/apm_bios.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/apm_bios.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ misc.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/misc.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/misc.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/misc.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c selection.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c serial.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c apm_bios.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c misc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o mem.o mem.c
+rm -f char.a
+ar  rcs char.a selection.o serial.o apm_bios.o misc.o tty_io.o n_tty.o tty_ioctl.o pty.o mem.o random.o console.o vt.o vc_screen.o consolemap.o consolemap_deftbl.o keyboard.o pc_keyb.o defkeymap.o sysrq.o rtc.o vga.o vesa_blank.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/char'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/char'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/net'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/net'
+make[3]: Nothing to be done for `all_targets'.
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/net'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/net'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/misc'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/misc'
+make[3]: Nothing to be done for `all_targets'.
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/misc'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/misc'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/pnp'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/pnp'
+make[3]: Nothing to be done for `all_targets'.
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/pnp'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/pnp'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/cdrom'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/cdrom'
+make[3]: Nothing to be done for `all_targets'.
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/cdrom'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/cdrom'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers'
+make[2]: Nothing to be done for `all_targets'.
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/drivers'
+make[1]: Entering directory `/usr/src/linux-2.1.85/mm'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/mm'
+make[2]: Nothing to be done for `all_targets'.
+make[2]: Leaving directory `/usr/src/linux-2.1.85/mm'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/mm'
+make[1]: Entering directory `/usr/src/linux-2.1.85/fs'
+set -e; for i in ext2 proc nls; do make -j 1 -C $i; done
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/ext2'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/fs/ext2'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o super.o super.c
+rm -f ext2.o
+ld -m elf_i386  -r -o ext2.o  acl.o balloc.o bitmap.o dir.o file.o fsync.o ialloc.o inode.o ioctl.o namei.o super.o symlink.o truncate.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/fs/ext2'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/ext2'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/proc'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/fs/proc'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ procfs_syms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/procfs_syms.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/procfs_syms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/procfs_syms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c procfs_syms.c
+rm -f proc.o
+ld -m elf_i386  -r -o proc.o procfs_syms.o inode.o root.o base.o generic.o mem.o link.o fd.o array.o kmsg.o scsi.o proc_tty.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/fs/proc'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/proc'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/nls'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/fs/nls'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ nls_base.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/nls_base.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/nls_base.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/nls_base.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ nls_cp437.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/nls_cp437.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/nls_cp437.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/nls_cp437.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ nls_iso8859-1.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/nls_iso8859-1.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/nls_iso8859-1.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/nls_iso8859-1.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c nls_base.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c nls_cp437.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c nls_iso8859-1.c
+rm -f nls.o
+ld -m elf_i386  -r -o nls.o nls_base.o nls_cp437.o nls_iso8859-1.o 
+make[3]: Leaving directory `/usr/src/linux-2.1.85/fs/nls'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/nls'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o filesystems.o filesystems.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o binfmt_elf.o binfmt_elf.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o binfmt_script.o binfmt_script.c
+rm -f fs.o
+ld -m elf_i386  -r -o fs.o  open.o read_write.o devices.o file_table.o buffer.o super.o  block_dev.o stat.o exec.o pipe.o namei.o fcntl.o ioctl.o readdir.o select.o fifo.o locks.o filesystems.o inode.o dcache.o attr.o bad_inode.o binfmt_elf.o binfmt_script.o  dquot.o
+rm -f filesystems.a
+ar  rcs filesystems.a  ext2/ext2.o proc/proc.o nls/nls.o
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/fs'
+make[1]: Entering directory `/usr/src/linux-2.1.85/net'
+set -e; for i in core ethernet sched 802 ipv4 unix netlink packet; do make -j 1 -C $i; done
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/core'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/net/core'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ firewall.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/firewall.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/firewall.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/firewall.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c firewall.c
+rm -f core.o
+ld -m elf_i386  -r -o core.o firewall.o sock.o skbuff.o iovec.o datagram.o dst.o scm.o neighbour.o rtnetlink.o utils.o sysctl_net_core.o dev.o dev_mcast.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/net/core'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/core'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/ethernet'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/net/ethernet'
+make[3]: Nothing to be done for `all_targets'.
+make[3]: Leaving directory `/usr/src/linux-2.1.85/net/ethernet'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/ethernet'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/sched'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/net/sched'
+make[3]: Nothing to be done for `all_targets'.
+make[3]: Leaving directory `/usr/src/linux-2.1.85/net/sched'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/sched'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/802'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/net/802'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ p8022.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/p8022.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/p8022.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/p8022.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ psnap.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/psnap.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/psnap.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/psnap.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ p8022tr.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/p8022tr.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/p8022tr.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/p8022tr.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c p8022.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c psnap.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c p8022tr.c
+rm -f 802.o
+ld -m elf_i386  -r -o 802.o p8022.o psnap.o p8022tr.o p8023.o sysctl_net_802.o tr.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/net/802'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/802'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/ipv4'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/net/ipv4'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ ip_masq.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/ip_masq.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/ip_masq.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/ip_masq.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ ip_masq_mod.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/ip_masq_mod.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/ip_masq_mod.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/ip_masq_mod.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ ip_masq_app.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/ip_masq_app.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/ip_masq_app.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/ip_masq_app.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ ipip.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/ipip.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/ipip.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/ipip.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c ip_masq.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c ip_masq_mod.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c ip_masq_app.c
+rm -f ipv4.o
+ld -m elf_i386  -r -o ipv4.o  ip_masq.o ip_masq_mod.o ip_masq_app.o  utils.o route.o proc.o timer.o protocol.o ip_input.o ip_fragment.o ip_forward.o ip_options.o ip_output.o ip_sockglue.o tcp.o tcp_input.o tcp_output.o tcp_timer.o tcp_ipv4.o raw.o udp.o arp.o icmp.o devinet.o af_inet.o igmp.o ip_fw.o sysctl_net_ipv4.o fib_frontend.o fib_semantics.o fib_hash.o syncookies.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/net/ipv4'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/ipv4'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/unix'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/net/unix'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o af_unix.o af_unix.c
+rm -f unix.o
+ld -m elf_i386  -r -o unix.o  af_unix.o garbage.o sysctl_net_unix.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/net/unix'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/unix'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/netlink'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/net/netlink'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ af_netlink.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/af_netlink.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/af_netlink.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/af_netlink.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c af_netlink.c
+rm -f netlink.o
+ld -m elf_i386  -r -o netlink.o af_netlink.o 
+make[3]: Leaving directory `/usr/src/linux-2.1.85/net/netlink'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/netlink'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/packet'
+make -j 1 all_targets
+make[3]: Entering directory `/usr/src/linux-2.1.85/net/packet'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o af_packet.o af_packet.c
+rm -f packet.o
+ld -m elf_i386  -r -o packet.o   af_packet.o
+make[3]: Leaving directory `/usr/src/linux-2.1.85/net/packet'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/packet'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/net'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ netsyms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/netsyms.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/netsyms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/netsyms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c netsyms.c
+rm -f sock_n_syms.o
+ld -m elf_i386  -r -o sock_n_syms.o netsyms.o socket.o
+rm -f network.a
+ar  rcs network.a  sock_n_syms.o protocols.o core/core.o ethernet/ethernet.o sched/sched.o 802/802.o ipv4/ipv4.o unix/unix.o netlink/netlink.o packet/packet.o sysctl_net.o
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/net'
+make[1]: Entering directory `/usr/src/linux-2.1.85/ipc'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/ipc'
+make[2]: Nothing to be done for `all_targets'.
+make[2]: Leaving directory `/usr/src/linux-2.1.85/ipc'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/ipc'
+make[1]: Entering directory `/usr/src/linux-2.1.85/lib'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/lib'
+make[2]: Nothing to be done for `all_targets'.
+make[2]: Leaving directory `/usr/src/linux-2.1.85/lib'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/lib'
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/kernel'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -E -D__GENKSYMS__ i386_ksyms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/i386_ksyms.ver.tmp
+mv /usr/src/linux-2.1.85/include/linux/modules/i386_ksyms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/i386_ksyms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -DEXPORT_SYMTAB -c i386_ksyms.c
+rm -f kernel.o
+ld -m elf_i386  -r -o kernel.o i386_ksyms.o process.o signal.o entry.o traps.o irq.o vm86.o ptrace.o ioport.o ldt.o setup.o time.o sys_i386.o
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/kernel'
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/mm'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/arch/i386/mm'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486   -c -o extable.o extable.c
+rm -f mm.o
+ld -m elf_i386  -r -o mm.o  init.o fault.o ioremap.o extable.o
+make[2]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/mm'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/mm'
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/lib'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/arch/i386/lib'
+make[2]: Nothing to be done for `all_targets'.
+make[2]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/lib'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/lib'
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/math-emu'
+make -j 1 all_targets
+make[2]: Entering directory `/usr/src/linux-2.1.85/arch/i386/math-emu'
+make[2]: Nothing to be done for `all_targets'.
+make[2]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/math-emu'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/math-emu'
+ld -m elf_i386 -T /usr/src/linux-2.1.85/arch/i386/vmlinux.lds -e stext arch/i386/kernel/head.o arch/i386/kernel/init_task.o init/main.o init/version.o \
+	arch/i386/kernel/kernel.o arch/i386/mm/mm.o kernel/kernel.o mm/mm.o fs/fs.o ipc/ipc.o \
+	fs/filesystems.a \
+	net/network.a \
+	drivers/block/block.a drivers/char/char.a drivers/misc/misc.a drivers/net/net.a drivers/cdrom/cdrom.a drivers/pnp/pnp.a arch/i386/math-emu/math.a \
+	/usr/src/linux-2.1.85/arch/i386/lib/lib.a /usr/src/linux-2.1.85/lib/lib.a /usr/src/linux-2.1.85/arch/i386/lib/lib.a \
+	-o vmlinux
+nm vmlinux | grep -v '\(compiled\)\|\(\.o$\)\|\( [aU] \)\|\(\.\.ng$\)\|\(LASH[RL]DI\)' | sort > System.map
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/boot'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -E -traditional -DSVGA_MODE=NORMAL_VGA  bootsect.S -o bootsect.s
+as86 -0 -a -o bootsect.o bootsect.s
+ld86 -0 -s -o bootsect bootsect.o
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -E -traditional -DSVGA_MODE=NORMAL_VGA  setup.S -o setup.s
+as86 -0 -a -o setup.o setup.s
+ld86 -0 -s -o setup setup.o
+make[2]: Entering directory `/usr/src/linux-2.1.85/arch/i386/boot/compressed'
+tmppiggy=_tmp_$$piggy; \
+rm -f $tmppiggy $tmppiggy.gz $tmppiggy.lnk; \
+objcopy -O binary -R .note -R .comment -S /usr/src/linux-2.1.85/vmlinux $tmppiggy; \
+gzip -f -9 < $tmppiggy > $tmppiggy.gz; \
+echo "SECTIONS { .data : { input_len = .; LONG(input_data_end - input_data) input_data = .; *(.data) input_data_end = .; }}" > $tmppiggy.lnk; \
+ld -m elf_i386 -m elf_i386 -r -o piggy.o -b binary $tmppiggy.gz -b elf32-i386 -T $tmppiggy.lnk; \
+rm -f $tmppiggy $tmppiggy.gz $tmppiggy.lnk
+ld -m elf_i386 -Ttext 0x1000 -e startup_32 -o vmlinux head.o misc.o piggy.o
+make[2]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/boot/compressed'
+objcopy -O binary -R .note -R .comment -S compressed/vmlinux compressed/vmlinux.out
+tools/build bootsect setup compressed/vmlinux.out CURRENT > zImage
+Root device is (3, 3)
+Boot sector 512 bytes.
+Setup is 3272 bytes.
+System is 406 kB
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/boot'
+---------- Compiling the base kernel took 2273 seconds.
+---------- First build succeeded.
+---------- /usr/src/linux-2.1.85/arch/i386/boot/zImage exists.
+
+
+
+-----------------------------------------------------------------------
+-- Compiling modules --
+-----------------------------------------------------------------------
+make[1]: Entering directory `/usr/src/linux-2.1.85/kernel'
+make[1]: Nothing to be done for `modules'.
+make[1]: Leaving directory `/usr/src/linux-2.1.85/kernel'
+make[1]: Entering directory `/usr/src/linux-2.1.85/drivers'
+set -e; for i in block char net misc  sbus scsi pnp cdrom; do make -j 1 -C $i modules; done
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/block'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o floppy.o floppy.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o loop.o loop.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o linear.o linear.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o raid0.o raid0.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o raid1.o raid1.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o raid5.o raid5.c
+set -e; for i in  paride; do make -j 1 -C $i modules; done
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/block/paride'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ paride.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/paride.ver.tmp
+In file included from paride.c:12:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/paride.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/paride.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ pd.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/pd.ver.tmp
+In file included from pd.c:144:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/pd.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/pd.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ epat.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/epat.ver.tmp
+In file included from epat.c:14:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/epat.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/epat.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c paride.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c pd.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c epat.c
+echo drivers/block/paride/
+drivers/block/paride/
+cd $TOPDIR/modules; for i in  paride.o pd.o epat.o ; do \
+    ln -sf ../drivers/block/paride//$i $i; done
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/block/paride'
+rm -f $TOPDIR/modules/BLOCK_MODULES
+for i in  paride; do \
+    echo `basename $i`.o >> $TOPDIR/modules/BLOCK_MODULES; done
+echo   floppy.o loop.o linear.o raid0.o raid1.o raid5.o >> $TOPDIR/modules/BLOCK_MODULES
+echo drivers/block/
+drivers/block/
+cd $TOPDIR/modules; for i in   floppy.o loop.o linear.o raid0.o raid1.o raid5.o; do \
+    ln -sf ../drivers/block//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/block'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/char'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o lp.o lp.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o psaux.o psaux.c
+echo drivers/char/
+drivers/char/
+cd $TOPDIR/modules; for i in   lp.o psaux.o; do \
+    ln -sf ../drivers/char//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/char'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/net'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ ppp.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/ppp.ver.tmp
+In file included from ppp.c:53:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/ppp.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/ppp.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ slhc.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/slhc.ver.tmp
+In file included from slhc.c:56:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/slhc.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/slhc.ver
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ ppp_deflate.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/ppp_deflate.ver.tmp
+In file included from ppp_deflate.c:34:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/ppp_deflate.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/ppp_deflate.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c ppp.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c slhc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c ppp_deflate.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o bsd_comp.o bsd_comp.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o slip.o slip.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dummy.o dummy.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o eql.o eql.c
+rm -f $TOPDIR/modules/NET_MODULES
+echo ppp.o slhc.o ppp_deflate.o  bsd_comp.o slip.o dummy.o eql.o >> $TOPDIR/modules/NET_MODULES
+echo drivers/net/
+drivers/net/
+cd $TOPDIR/modules; for i in ppp.o slhc.o ppp_deflate.o  bsd_comp.o slip.o dummy.o eql.o; do \
+    ln -sf ../drivers/net//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/net'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/misc'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ parport_init.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/parport_init.ver.tmp
+In file included from parport_init.c:12:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/parport_init.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/parport_init.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c parport_init.c
+ld -m elf_i386  -r -o parport.o  parport_share.o parport_ieee1284.o parport_procfs.o  parport_init.o
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o parport_pc.o parport_pc.c
+echo drivers/misc/
+drivers/misc/
+cd $TOPDIR/modules; for i in  parport.o parport_pc.o; do \
+    ln -sf ../drivers/misc//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/misc'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/sbus'
+set -e; for i in  char audio; do make -j 1 -C $i modules; done
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/sbus/char'
+make[3]: Nothing to be done for `modules'.
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/sbus/char'
+make[3]: Entering directory `/usr/src/linux-2.1.85/drivers/sbus/audio'
+make[3]: Nothing to be done for `modules'.
+make[3]: Leaving directory `/usr/src/linux-2.1.85/drivers/sbus/audio'
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/sbus'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/scsi'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ scsi_syms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/scsi_syms.ver.tmp
+In file included from scsi_syms.c:7:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/scsi_syms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/scsi_syms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c scsi_syms.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o hosts.o hosts.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o scsi.o scsi.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o scsi_ioctl.o scsi_ioctl.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o constants.o constants.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o scsicam.o scsicam.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o scsi_proc.o scsi_proc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o scsi_error.o scsi_error.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o scsi_obsolete.o scsi_obsolete.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o scsi_queue.o scsi_queue.c
+ld -m elf_i386  -r -o scsi_mod.o  scsi_syms.o hosts.o scsi.o scsi_ioctl.o \
+	constants.o scsicam.o scsi_proc.o               \
+	scsi_error.o scsi_obsolete.o scsi_queue.o \
+
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sd.o sd.c
+ld -m elf_i386  -r -o sd_mod.o sd.o sd_ioctl.o
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sr.o sr.c
+ld -m elf_i386  -r -o sr_mod.o sr.o sr_ioctl.o sr_vendor.o
+rm -f $TOPDIR/modules/SCSI_MODULES
+echo   scsi_mod.o sd_mod.o sr_mod.o >> $TOPDIR/modules/SCSI_MODULES
+echo drivers/scsi/
+drivers/scsi/
+cd $TOPDIR/modules; for i in   scsi_mod.o sd_mod.o sr_mod.o; do \
+    ln -sf ../drivers/scsi//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/scsi'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/pnp'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ parport_probe.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/parport_probe.ver.tmp
+In file included from parport_probe.c:20:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/parport_probe.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/parport_probe.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c parport_probe.c
+echo drivers/pnp/
+drivers/pnp/
+cd $TOPDIR/modules; for i in  parport_probe.o ; do \
+    ln -sf ../drivers/pnp//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/pnp'
+make[2]: Entering directory `/usr/src/linux-2.1.85/drivers/cdrom'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ cdrom.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/cdrom.ver.tmp
+In file included from cdrom.c:81:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/cdrom.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/cdrom.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c cdrom.c
+rm -f $TOPDIR/modules/CDROM_MODULES
+echo cdrom.o  >> $TOPDIR/modules/CDROM_MODULES
+echo drivers/cdrom/
+drivers/cdrom/
+cd $TOPDIR/modules; for i in cdrom.o ; do \
+    ln -sf ../drivers/cdrom//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/drivers/cdrom'
+make[1]: Leaving directory `/usr/src/linux-2.1.85/drivers'
+make[1]: Entering directory `/usr/src/linux-2.1.85/mm'
+make[1]: Nothing to be done for `modules'.
+make[1]: Leaving directory `/usr/src/linux-2.1.85/mm'
+make[1]: Entering directory `/usr/src/linux-2.1.85/fs'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o binfmt_aout.o binfmt_aout.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o binfmt_misc.o binfmt_misc.c
+set -e; for i in lockd coda minix fat msdos vfat isofs nfs nfsd smbfs ncpfs ntfs autofs; do make -j 1 -C $i modules; done
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/lockd'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ lockd_syms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/lockd_syms.ver.tmp
+In file included from lockd_syms.c:13:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/lockd_syms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/lockd_syms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c lockd_syms.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o clntlock.o clntlock.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o clntproc.o clntproc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o host.o host.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o svc.o svc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o svclock.o svclock.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o svcshare.o svcshare.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o svcproc.o svcproc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o svcsubs.o svcsubs.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o mon.o mon.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o xdr.o xdr.c
+rm -f lockd.o
+ld -m elf_i386  -r -o lockd.o lockd_syms.o clntlock.o clntproc.o host.o svc.o svclock.o svcshare.o svcproc.o svcsubs.o mon.o xdr.o
+echo fs/lockd/
+fs/lockd/
+cd $TOPDIR/modules; for i in  lockd.o; do \
+    ln -sf ../fs/lockd//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/lockd'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/coda'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o psdev.o psdev.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o cache.o cache.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o cnode.o cnode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o super.o super.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o file.o file.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o upcall.o upcall.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o coda_linux.o coda_linux.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o symlink.o symlink.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o pioctl.o pioctl.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sysctl.o sysctl.c
+rm -f coda.o
+ld -m elf_i386  -r -o coda.o  psdev.o cache.o cnode.o super.o dir.o file.o upcall.o coda_linux.o symlink.o pioctl.o sysctl.o
+echo fs/coda/
+fs/coda/
+cd $TOPDIR/modules; for i in  coda.o; do \
+    ln -sf ../fs/coda//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/coda'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/minix'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o bitmap.o bitmap.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o truncate.o truncate.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o namei.o namei.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o inode.o inode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o file.o file.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o symlink.o symlink.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o fsync.o fsync.c
+rm -f minix.o
+ld -m elf_i386  -r -o minix.o  bitmap.o truncate.o namei.o inode.o file.o dir.o symlink.o fsync.o
+echo fs/minix/
+fs/minix/
+cd $TOPDIR/modules; for i in  minix.o; do \
+    ln -sf ../fs/minix//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/minix'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/fat'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ fatfs_syms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/fatfs_syms.ver.tmp
+In file included from fatfs_syms.c:10:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/fatfs_syms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/fatfs_syms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c fatfs_syms.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o buffer.o buffer.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o cache.o cache.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o file.o file.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o inode.o inode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o misc.o misc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o mmap.o mmap.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o tables.o tables.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o cvf.o cvf.c
+rm -f fat.o
+ld -m elf_i386  -r -o fat.o fatfs_syms.o buffer.o cache.o dir.o file.o inode.o misc.o mmap.o tables.o cvf.o
+echo fs/fat/
+fs/fat/
+cd $TOPDIR/modules; for i in  fat.o; do \
+    ln -sf ../fs/fat//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/fat'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/msdos'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ msdosfs_syms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/msdosfs_syms.ver.tmp
+In file included from msdosfs_syms.c:9:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/msdosfs_syms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/msdosfs_syms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c msdosfs_syms.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o namei.o namei.c
+rm -f msdos.o
+ld -m elf_i386  -r -o msdos.o msdosfs_syms.o namei.o
+echo fs/msdos/
+fs/msdos/
+cd $TOPDIR/modules; for i in  msdos.o; do \
+    ln -sf ../fs/msdos//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/msdos'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/vfat'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ vfatfs_syms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/vfatfs_syms.ver.tmp
+In file included from vfatfs_syms.c:10:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/vfatfs_syms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/vfatfs_syms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c vfatfs_syms.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o namei.o namei.c
+rm -f vfat.o
+ld -m elf_i386  -r -o vfat.o vfatfs_syms.o namei.o
+echo fs/vfat/
+fs/vfat/
+cd $TOPDIR/modules; for i in  vfat.o; do \
+    ln -sf ../fs/vfat//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/vfat'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/isofs'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o namei.o namei.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o inode.o inode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o file.o file.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o util.o util.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o rock.o rock.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o symlink.o symlink.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o joliet.o joliet.c
+rm -f isofs.o
+ld -m elf_i386  -r -o isofs.o  namei.o inode.o file.o dir.o util.o rock.o symlink.o joliet.o
+echo fs/isofs/
+fs/isofs/
+cd $TOPDIR/modules; for i in  isofs.o; do \
+    ln -sf ../fs/isofs//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/isofs'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/nfs'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o inode.o inode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o file.o file.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o read.o read.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o write.o write.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o symlink.o symlink.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o proc.o proc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o nfs2xdr.o nfs2xdr.c
+rm -f nfs.o
+ld -m elf_i386  -r -o nfs.o  inode.o file.o read.o write.o dir.o symlink.o proc.o nfs2xdr.o
+echo fs/nfs/
+fs/nfs/
+cd $TOPDIR/modules; for i in  nfs.o; do \
+    ln -sf ../fs/nfs//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/nfs'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/nfsd'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o nfssvc.o nfssvc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o nfsctl.o nfsctl.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o nfsproc.o nfsproc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o nfsfh.o nfsfh.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o vfs.o vfs.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o export.o export.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o auth.o auth.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o lockd.o lockd.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o nfscache.o nfscache.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o nfsxdr.o nfsxdr.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o stats.o stats.c
+rm -f nfsd.o
+ld -m elf_i386  -r -o nfsd.o  nfssvc.o nfsctl.o nfsproc.o nfsfh.o vfs.o export.o auth.o lockd.o nfscache.o nfsxdr.o stats.o
+echo fs/nfsd/
+fs/nfsd/
+cd $TOPDIR/modules; for i in  nfsd.o; do \
+    ln -sf ../fs/nfsd//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/nfsd'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/smbfs'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o proc.o proc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o cache.o cache.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sock.o sock.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o inode.o inode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o file.o file.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ioctl.o ioctl.c
+rm -f smbfs.o
+ld -m elf_i386  -r -o smbfs.o  proc.o dir.o cache.o sock.o inode.o file.o ioctl.o 
+echo fs/smbfs/
+fs/smbfs/
+cd $TOPDIR/modules; for i in  smbfs.o; do \
+    ln -sf ../fs/smbfs//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/smbfs'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/ncpfs'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o file.o file.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o inode.o inode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ioctl.o ioctl.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o mmap.o mmap.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h  -finline-functions -c -o ncplib_kernel.o ncplib_kernel.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sock.o sock.c
+rm -f ncpfs.o
+ld -m elf_i386  -r -o ncpfs.o  dir.o file.o inode.o ioctl.o mmap.o ncplib_kernel.o sock.o
+echo fs/ncpfs/
+fs/ncpfs/
+cd $TOPDIR/modules; for i in  ncpfs.o; do \
+    ln -sf ../fs/ncpfs//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/ncpfs'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/ntfs'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -DNTFS_IN_LINUX_KERNEL -DNTFS_VERSION=\"980101\"  -c -o fs.o fs.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -DNTFS_IN_LINUX_KERNEL -DNTFS_VERSION=\"980101\"  -c -o sysctl.o sysctl.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -DNTFS_IN_LINUX_KERNEL -DNTFS_VERSION=\"980101\"  -c -o support.o support.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -DNTFS_IN_LINUX_KERNEL -DNTFS_VERSION=\"980101\"  -c -o util.o util.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -DNTFS_IN_LINUX_KERNEL -DNTFS_VERSION=\"980101\"  -c -o inode.o inode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -DNTFS_IN_LINUX_KERNEL -DNTFS_VERSION=\"980101\"  -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -DNTFS_IN_LINUX_KERNEL -DNTFS_VERSION=\"980101\"  -c -o super.o super.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -DNTFS_IN_LINUX_KERNEL -DNTFS_VERSION=\"980101\"  -c -o attr.o attr.c
+rm -f ntfs.o
+ld -m elf_i386  -r -o ntfs.o  fs.o sysctl.o support.o util.o inode.o dir.o super.o attr.o
+echo fs/ntfs/
+fs/ntfs/
+cd $TOPDIR/modules; for i in  ntfs.o; do \
+    ln -sf ../fs/ntfs//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/ntfs'
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/autofs'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dir.o dir.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o dirhash.o dirhash.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o init.o init.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o inode.o inode.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o root.o root.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o symlink.o symlink.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o waitq.o waitq.c
+rm -f autofs.o
+ld -m elf_i386  -r -o autofs.o  dir.o dirhash.o init.o inode.o root.o symlink.o waitq.o
+echo fs/autofs/
+fs/autofs/
+cd $TOPDIR/modules; for i in  autofs.o; do \
+    ln -sf ../fs/autofs//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/autofs'
+set -e; for i in nls; do make -j 1 -C $i modules; done
+make[2]: Entering directory `/usr/src/linux-2.1.85/fs/nls'
+rm -f $TOPDIR/modules/NLS_MODULES
+make[2]: Leaving directory `/usr/src/linux-2.1.85/fs/nls'
+rm -f $TOPDIR/modules/FS_MODULES
+for i in lockd coda minix fat msdos vfat isofs nfs nfsd smbfs ncpfs ntfs autofs; do \
+    echo `basename $i`.o >> $TOPDIR/modules/FS_MODULES; done
+echo  binfmt_aout.o binfmt_misc.o >> $TOPDIR/modules/FS_MODULES
+echo fs/
+fs/
+cd $TOPDIR/modules; for i in  binfmt_aout.o binfmt_misc.o; do \
+    ln -sf ../fs//$i $i; done
+make[1]: Leaving directory `/usr/src/linux-2.1.85/fs'
+make[1]: Entering directory `/usr/src/linux-2.1.85/net'
+set -e; for i in ipv4 ipv6 sched ipx sunrpc; do make -j 1 -C $i modules; done
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/ipv4'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c ipip.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o rarp.o rarp.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip_masq_autofw.o ip_masq_autofw.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip_masq_portfw.o ip_masq_portfw.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip_masq_ftp.o ip_masq_ftp.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip_masq_irc.o ip_masq_irc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip_masq_raudio.o ip_masq_raudio.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip_masq_quake.o ip_masq_quake.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip_masq_vdolive.o ip_masq_vdolive.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip_masq_cuseeme.o ip_masq_cuseeme.c
+rm -f $TOPDIR/modules/IPV4_MODULES
+echo ipip.o  rarp.o ip_masq_autofw.o ip_masq_portfw.o ip_masq_ftp.o ip_masq_irc.o ip_masq_raudio.o ip_masq_quake.o ip_masq_vdolive.o ip_masq_cuseeme.o >> $TOPDIR/modules/IPV4_MODULES
+echo net/ipv4/
+net/ipv4/
+cd $TOPDIR/modules; for i in ipip.o  rarp.o ip_masq_autofw.o ip_masq_portfw.o ip_masq_ftp.o ip_masq_irc.o ip_masq_raudio.o ip_masq_quake.o ip_masq_vdolive.o ip_masq_cuseeme.o; do \
+    ln -sf ../net/ipv4//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/ipv4'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/ipv6'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o af_inet6.o af_inet6.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip6_output.o ip6_output.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip6_input.o ip6_input.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o addrconf.o addrconf.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sit.o sit.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o route.o route.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ip6_fib.o ip6_fib.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ipv6_sockglue.o ipv6_sockglue.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o ndisc.o ndisc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o udp.o udp.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o raw.o raw.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o protocol.o protocol.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o icmp.o icmp.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o mcast.o mcast.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o reassembly.o reassembly.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o tcp_ipv6.o tcp_ipv6.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o exthdrs.o exthdrs.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sysctl_net_ipv6.o sysctl_net_ipv6.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o datagram.o datagram.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o proc.o proc.c
+rm -f ipv6.o
+ld -m elf_i386  -r -o ipv6.o  af_inet6.o ip6_output.o ip6_input.o addrconf.o sit.o route.o ip6_fib.o ipv6_sockglue.o ndisc.o udp.o raw.o protocol.o icmp.o mcast.o reassembly.o tcp_ipv6.o exthdrs.o sysctl_net_ipv6.o datagram.o proc.o
+rm -f $TOPDIR/modules/IPV6_MODULES
+echo  ipv6.o >> $TOPDIR/modules/IPV6_MODULES
+echo net/ipv6/
+net/ipv6/
+cd $TOPDIR/modules; for i in  ipv6.o; do \
+    ln -sf ../net/ipv6//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/ipv6'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/sched'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sch_cbq.o sch_cbq.c
+sch_cbq.c: In function `cbq_init':
+sch_cbq.c:795: warning: unused variable `ctl'
+sch_cbq.c: At top level:
+sch_cbq.c:649: warning: `cbq_prune' defined but not used
+sch_cbq.c:699: warning: `cbq_graft' defined but not used
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sch_csz.o sch_csz.c
+sch_csz.c:810: warning: initialization from incompatible pointer type
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sch_sfq.o sch_sfq.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sch_red.o sch_red.c
+sch_red.c:280: warning: initialization from incompatible pointer type
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sch_tbf.o sch_tbf.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sch_fifo.o sch_fifo.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sch_prio.o sch_prio.c
+echo net/sched/
+net/sched/
+cd $TOPDIR/modules; for i in  sch_cbq.o sch_csz.o sch_sfq.o sch_red.o sch_tbf.o sch_fifo.o sch_prio.o; do \
+    ln -sf ../net/sched//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/sched'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/ipx'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o af_ipx.o af_ipx.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sysctl_net_ipx.o sysctl_net_ipx.c
+rm -f ipx.o
+ld -m elf_i386  -r -o ipx.o  af_ipx.o sysctl_net_ipx.o
+echo net/ipx/
+net/ipx/
+cd $TOPDIR/modules; for i in  ipx.o; do \
+    ln -sf ../net/ipx//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/ipx'
+make[2]: Entering directory `/usr/src/linux-2.1.85/net/sunrpc'
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h -E -D__GENKSYMS__ sunrpc_syms.c\
+| /sbin/genksyms -k 2.1.85 > /usr/src/linux-2.1.85/include/linux/modules/sunrpc_syms.ver.tmp
+In file included from sunrpc_syms.c:11:
+/usr/src/linux-2.1.85/include/linux/module.h:13: warning: `_set_ver' redefined
+/usr/src/linux-2.1.85/include/linux/modsetver.h:9: warning: this is the location of the previous definition
+mv /usr/src/linux-2.1.85/include/linux/modules/sunrpc_syms.ver.tmp /usr/src/linux-2.1.85/include/linux/modules/sunrpc_syms.ver
+updating /usr/src/linux-2.1.85/include/linux/modversions.h
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -DEXPORT_SYMTAB -c sunrpc_syms.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o clnt.o clnt.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o xprt.o xprt.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sched.o sched.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o auth.o auth.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o auth_null.o auth_null.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o auth_unix.o auth_unix.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o svc.o svc.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o svcsock.o svcsock.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o svcauth.o svcauth.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o pmap_clnt.o pmap_clnt.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o xdr.o xdr.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o sysctl.o sysctl.c
+gcc -D__KERNEL__ -I/usr/src/linux-2.1.85/include -Wall -Wstrict-prototypes -O2 -fomit-frame-pointer -pipe -fno-strength-reduce -m486 -DCPU=486 -DMODULE -DMODVERSIONS -include /usr/src/linux-2.1.85/include/linux/modversions.h   -c -o stats.o stats.c
+rm -f sunrpc.o
+ld -m elf_i386  -r -o sunrpc.o sunrpc_syms.o clnt.o xprt.o sched.o auth.o auth_null.o auth_unix.o svc.o svcsock.o svcauth.o pmap_clnt.o xdr.o sysctl.o stats.o
+echo net/sunrpc/
+net/sunrpc/
+cd $TOPDIR/modules; for i in  sunrpc.o; do \
+    ln -sf ../net/sunrpc//$i $i; done
+make[2]: Leaving directory `/usr/src/linux-2.1.85/net/sunrpc'
+rm -f $TOPDIR/modules/NET_MISC_MODULES
+for i in ipv4 ipv6 sched ipx sunrpc; do \
+    echo `basename $i`.o >> $TOPDIR/modules/NET_MISC_MODULES; done
+make[1]: Leaving directory `/usr/src/linux-2.1.85/net'
+make[1]: Entering directory `/usr/src/linux-2.1.85/ipc'
+make[1]: Nothing to be done for `modules'.
+make[1]: Leaving directory `/usr/src/linux-2.1.85/ipc'
+make[1]: Entering directory `/usr/src/linux-2.1.85/lib'
+make[1]: Nothing to be done for `modules'.
+make[1]: Leaving directory `/usr/src/linux-2.1.85/lib'
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/kernel'
+make[1]: Nothing to be done for `modules'.
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/kernel'
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/mm'
+make[1]: Nothing to be done for `modules'.
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/mm'
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/lib'
+make[1]: Nothing to be done for `modules'.
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/lib'
+make[1]: Entering directory `/usr/src/linux-2.1.85/arch/i386/math-emu'
+make[1]: Nothing to be done for `modules'.
+make[1]: Leaving directory `/usr/src/linux-2.1.85/arch/i386/math-emu'
+---------- Creating the kernel modules took 5013 seconds.
+---------- Installing modules in module directory
+Installing modules under /lib/modules/2.1.85/block
+Installing modules under /lib/modules/2.1.85/net
+Installing modules under /lib/modules/2.1.85/ipv4
+Installing modules under /lib/modules/2.1.85/ipv6
+Installing modules under /lib/modules/2.1.85/scsi
+Installing modules under /lib/modules/2.1.85/fs
+Installing modules under /lib/modules/2.1.85/cdrom
+Installing modules under /lib/modules/2.1.85/misc
+
+
+
+-----------------------------------------------------------------------
+-- Installing new kernel. --
+-----------------------------------------------------------------------
+---------- Copying kernel and System.map to boot directory
+---------- Forcing root device
+---------- Telling kernel to mount root read-only
+---------- Setting 80x50 line video
+---------- Current configuration does not request making a
+---------- bootable floppy, no problem.
+---------- setting up lilo.conf, which exists
+---------- Kernel and modules sucessfully installed.
+---------- Kernel is in /boot/zImage-2.1.85-4
+---------- The build process has added a section to lilo.conf
+---------- that will boot the kernel that was just built. Please
+---------- feel free to move or edit this section. Once you
+---------- have made any changes, please save and exit.
+---------- lilo.conf is safely under 13 image lines.
+---------- Please press enter when ready to edit.
+---------- Installing boot images
+Added 2.1.85-4 *
+Added 2.1.85-3
+Added 2.1.85-2
+Added 2.1.85-1
+Added 2.1.84-1
+Added 2.0.33-1
+Added 2.1.78-1
+Added 2.0.32-6
+Added 2.1.67-3
+Added 2.0.32-4
+Added 2.0.32-5-mldlx
+Added dos
+Added 30mono
+---------- Current configuration chooses to not make clean.
+
+
+
+-----------------------------------------------------------------------
+-- Building PCMCIA drivers. --
+-----------------------------------------------------------------------
+---------- Attempting version 3.0.0
+---------- No config.mk to back up, no problem.
+---------- Backing up config.out
+---------- Removing existing pcmcia-cs-3.0.0 directory.
+
+
+
+-----------------------------------------------------------------------
+-- Opening pcmcia-cs-3.0.0 --
+-----------------------------------------------------------------------
+
+
+
+-----------------------------------------------------------------------
+-- Restoring and setting configuration --
+-----------------------------------------------------------------------
+---------- Restoring config.mk
+---------- Restoring config.out
+---------- When asked
+---------- How would you like to set kernel-specific options?
+---------- please answer
+---------- Read from the Linux source tree.
+---------- Saving the pcmcia config.mk to the log...
+LINUX=/usr/src/linux
+PREFIX=/tmp/pcmcia
+CC=gcc
+LD=ld
+PCDEBUG=
+UNSAFE_TOOLS=y
+# CONFIG_CARDBUS is not defined
+
+# Options from /usr/src/linux/.config
+# CONFIG_SMP is not defined
+# CONFIG_PCI is not defined
+CONFIG_APM=y
+CONFIG_SCSI=y
+CONFIG_INET=y
+CONFIG_IPV6=y
+# CONFIG_NET_RADIO is not defined
+CONFIG_TR=y
+CONFIG_MODVERSIONS=y
+# CONFIG_BLK_DEV_IDE_PCMCIA is not defined
+# CONFIG_ALPHA_LCA is not defined
+
+MFLAG=-DMODVERSIONS -include /usr/src/linux/include/linux/modversions.h
+NEW_QLOGIC=y
+UTS_RELEASE=2.1.85
+UTS_VERSION=#4 Sun Feb 8 20:53:33 EST 1998
+LINUX_VERSION_CODE=131413
+
+DO_IDE=y
+# FIX_AHA152X is not defined
+DO_FDOMAIN=y
+DO_IBMTR=y
+SYSV_INIT=y
+RC_DIR=/etc/rc.d
+INSTALL_DEPMOD=y
+HAS_FORMS=y
+---------- Saving the pcmcia config.out to the log...
+#
+# Automatically generated by 'make config' -- don't edit!
+#
+LINUX="/usr/src/linux"
+PREFIX="/tmp/pcmcia"
+CC="gcc"
+LD="ld"
+PCDEBUG=""
+UNSAFE_TOOLS=y
+# CONFIG_CARDBUS is not defined
+
+# Options from /usr/src/linux/.config
+CHECK="/usr/src/linux/.config"
+CKSUM="934002296 8320"
+# CONFIG_SMP is not defined
+# CONFIG_PCI is not defined
+CONFIG_APM=y
+CONFIG_SCSI=y
+CONFIG_INET=y
+CONFIG_IPV6=y
+# CONFIG_NET_RADIO is not defined
+CONFIG_TR=y
+CONFIG_MODVERSIONS=y
+# CONFIG_BLK_DEV_IDE_PCMCIA is not defined
+# CONFIG_ALPHA_LCA is not defined
+
+UTS_RELEASE="2.1.85"
+UTS_VERSION="#4 Sun Feb 8 20:53:33 EST 1998"
+LINUX_VERSION_CODE=131413
+
+SYSV_INIT=y
+RC_DIR="/etc/rc.d"
+INSTALL_DEPMOD=y
+HAS_FORMS=y
+----------
+
+
+
+-----------------------------------------------------------------------
+-- Building PCMCIA modules --
+-----------------------------------------------------------------------
+set -e ; for d in modules cardmgr flash debug-tools man etc ; do make -j 1 -C $d ; done
+make[1]: Entering directory `/usr/src/pcmcia-cs-3.0.0/modules'
+gcc -MD -O2 -Wall -Wstrict-prototypes -Winline -pipe  -D__KERNEL__ -DMODULE -I../include -I/usr/src/linux/include -I/usr/src/linux -c i82365.c
+i82365.c: In function `add_pcic':
+i82365.c:980: structure has no member named `cb_phys'
+make[1]: *** [i82365.o] Error 1
+make[1]: Leaving directory `/usr/src/pcmcia-cs-3.0.0/modules'
+make: *** [all] Error 2
+---------- Compiling the pcmcia-cs package took 59 seconds.
+set -e ; for d in modules cardmgr flash debug-tools man etc ; do make -C $d install ; done
+make[1]: Entering directory `/usr/src/pcmcia-cs-3.0.0/modules'
+gcc -MD -O2 -Wall -Wstrict-prototypes -Winline -pipe  -D__KERNEL__ -DMODULE -I../include -I/usr/src/linux/include -I/usr/src/linux -c i82365.c
+i82365.c: In function `add_pcic':
+i82365.c:980: structure has no member named `cb_phys'
+make[1]: *** [i82365.o] Error 1
+make[1]: Leaving directory `/usr/src/pcmcia-cs-3.0.0/modules'
+make: *** [install] Error 2
+---------- Current configuration chooses to not make clean.
+
+
+
+-----------------------------------------------------------------------
+-- Checking module dependencies --
+-----------------------------------------------------------------------
+---------- If you had modules for this kernel version on the
+---------- system before this build, do not be too concerned
+---------- if Unresolved Dependencies showed up just above.
+---------- If your system does not run
+---------- depmod -a
+---------- at boot, it may be necessary to run this once
+---------- when you reboot into the new kernel.
+
+
+
+-----------------------------------------------------------------------
+-- Cleanup... --
+-----------------------------------------------------------------------
+---------- All done with kernel build number 33
+---------- with /usr/bin/buildkernel!
+---------- The build log can be found at /usr/src/linux/bklog
+---------- and at /usr/src/configs/bklog.2.1.85

@@ -1,0 +1,15 @@
+Begin3
+Title:          buildkernel
+Version:        1.06
+Entered-date:   16SEP01
+Description:    Wrapper script that intelligently automates building a kernel.
+Keywords:       kernel build script automate buildkernel patch patches compile
+Author:         wstearns@pobox.com (William Stearns)
+Maintained-by:  wstearns@pobox.com (William Stearns)
+Primary-site:   http://www.pobox.com/~wstearns/buildkernel/buildkernel-1.06.tar.gz
+Alternate-site: ftp://buildkernel.stearns.org/pub/buildkernel/buildkernel-1.06.tar.gz
+Original-site:  http://www.pobox.com/~wstearns/buildkernel/buildkernel-1.06.tar.gz
+Alternate-site: http://buildkernel.netpedia.net/buildkernel-1.06.tar.gz
+Platforms:      Linux, distribution independent.  Tested on RedHat Intel.
+Copying-policy: GPL
+End
